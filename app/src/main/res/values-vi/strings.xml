@@ -234,6 +234,8 @@
     <string name="cleanup_itn_desc">“Twenty five percent” thành “25%”, “nine thirty pm” thành “9:30 pm”. Số nhỏ như “three boxes” vẫn giữ dạng chữ.</string>
     <string name="cleanup_capitalize">Viết hoa đầu câu</string>
     <string name="cleanup_capitalize_desc">Viết hoa chữ cái đầu mỗi câu và mỗi dòng. Không bao giờ chuyển chữ hoa thành chữ thường.</string>
+    <string name="cleanup_ellipses">Xóa dấu ba chấm</string>
+    <string name="cleanup_ellipses_desc">Xóa ba dấu chấm mà công cụ viết khi bạn ngừng lại hoặc bỏ lửng câu.</string>
     <string name="cleanup_dictionary">Từ điển thay thế</string>
     <string name="cleanup_dictionary_desc_none">Sửa những từ ứng dụng hay nhận dạng sai.</string>
     <plurals name="cleanup_dictionary_desc">

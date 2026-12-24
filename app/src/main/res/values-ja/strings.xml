@@ -234,6 +234,8 @@
     <string name="cleanup_itn_desc">「Twenty five percent」は「25%」に、「nine thirty pm」は「9:30 pm」になります。「three boxes」のような小さな数は単語のままです。</string>
     <string name="cleanup_capitalize">文頭を大文字にする</string>
     <string name="cleanup_capitalize_desc">各文と各行の先頭を大文字にします。小文字にすることはありません。</string>
+    <string name="cleanup_ellipses">三点リーダーを削除</string>
+    <string name="cleanup_ellipses_desc">間を置いたときや言いよどんだときにエンジンが書く三点リーダーを削除します。</string>
     <string name="cleanup_dictionary">置換辞書</string>
     <string name="cleanup_dictionary_desc_none">アプリがよく間違える単語を修正します。</string>
     <plurals name="cleanup_dictionary_desc">

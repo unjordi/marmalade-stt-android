@@ -236,6 +236,8 @@
     <string name="cleanup_itn_desc">«Twenty five percent» стає «25%», «nine thirty pm» — «9:30 pm». Невеликі числа, як у «three boxes», залишаються словами.</string>
     <string name="cleanup_capitalize">Речення з великої літери</string>
     <string name="cleanup_capitalize_desc">Велика літера на початку кожного речення й рядка. Великі літери ніколи не замінюються малими.</string>
+    <string name="cleanup_ellipses">Вилучати три крапки</string>
+    <string name="cleanup_ellipses_desc">Вилучає три крапки, які рушій пише, коли ви робите паузу або не закінчуєте фразу.</string>
     <string name="cleanup_dictionary">Словник замін</string>
     <string name="cleanup_dictionary_desc_none">Виправлення слів, які додаток постійно плутає.</string>
     <plurals name="cleanup_dictionary_desc">

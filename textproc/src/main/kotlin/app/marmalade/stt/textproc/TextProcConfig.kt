@@ -10,6 +10,8 @@ package app.marmalade.stt.textproc
  * @property removeFillers remove non-lexical fillers listed in [fillerWords].
  * @property fillerWords words removed when [removeFillers] is on. Matched whole-word, in lower case or
  *   with a capital first letter only, so an all-caps "ER" survives.
+ * @property removeEllipses delete every ellipsis ("..." or "…") the recogniser writes, in any
+ *   language. Snippet text and the dictionary's replacement text keep theirs.
  * @property spokenCommands honour "new line", "new paragraph" and "scratch that".
  * @property spokenPunctuation turn spoken "period", "comma", "question mark", … into punctuation.
  *   Off by default because these are also ordinary words ("the trial period").
@@ -52,6 +54,7 @@ data class TextProcConfig(
     val phantomFilter: PhantomFilter = PhantomFilter.NEAR_SILENT,
     val removeFillers: Boolean = true,
     val fillerWords: List<String> = DEFAULT_FILLER_WORDS,
+    val removeEllipses: Boolean = true,
     val spokenCommands: Boolean = true,
     val spokenPunctuation: Boolean = false,
     val numbersAsDigits: Boolean = true,

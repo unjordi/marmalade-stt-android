@@ -33,7 +33,8 @@ fun spaceBetween(before: String, after: String): Boolean =
  *    with [TextProcConfig.foldIndicScripts], other Indic scripts into the language's ([IndicScripts])
  * 2. hallucination filter ([TextProcConfig.phantomFilter]): sound tags, decoder loops, phantom
  *    phrases, each recogniser's own ([TextProcConfig.recognizer], [Phantoms.isPhantom])
- * 3. snippets, whose text is then protected from every later stage
+ * 3. ellipsis removal ([TextProcConfig.removeEllipses]), then snippets, whose text is then
+ *    protected from every later stage
  * 4. replacement dictionary; with [TextProcConfig.lowerCaseLatin], short lower-case Latin runs
  *    outside its replacements in capitals ("fbi" → "FBI")
  * 5. filler removal
@@ -122,6 +123,7 @@ class TextPipeline(val config: TextProcConfig) {
     ): TextEdit {
         val stop = held?.takeIf { atEnd && it.endsText(before) }
         var text = filtered(utterance, nearSilent, silent)
+        if (config.removeEllipses) text = stripEllipses(text, french)
         if (text.isEmpty()) return if (stop == null) TextEdit.NONE else TextEdit(0, "", stop)
         // Japanese rules only for Japanese text: on a Japanese phone a multilingual engine may hear English.
         val japaneseText = japanese && KANJI_OR_KANA.containsMatchIn(text)
@@ -235,7 +237,7 @@ class TextPipeline(val config: TextProcConfig) {
      * Cleans a live partial (the utterance in progress) for display. Only the cheap parts
      * run: stage 1 and, unless [TextProcConfig.phantomFilter] is off, stage 2's sound-tag
      * strip and loop cut, so a decoder loop ("E E E …") or a noise caption ("(buzzing)")
-     * doesn't flash on screen. Everything else waits for the Final, whose [process] output
+     * doesn't flash on screen, and the ellipsis removal. Everything else waits for the Final, whose [process] output
      * replaces the partial anyway; the phantom-phrase drop needs the Final's audio judgement.
      * (The stricter [Phantoms.cutTailRepeats] runs in the engine's PartialStabilizer, #28,
      * before words become stable: here it would take back words already shown as stable.)
@@ -243,9 +245,9 @@ class TextPipeline(val config: TextProcConfig) {
      * @return the text to show, "" when nothing is left.
      */
     fun cleanPartial(partial: String): String {
-        val text = ownScript(normalize(partial)).let { if (specialTokens) stripSpecialTokens(it) else it }
-        if (config.phantomFilter == PhantomFilter.OFF) return text
-        return Phantoms.cutLoops(Phantoms.stripNonSpeech(text))
+        var text = ownScript(normalize(partial)).let { if (specialTokens) stripSpecialTokens(it) else it }
+        if (config.phantomFilter != PhantomFilter.OFF) text = Phantoms.cutLoops(Phantoms.stripNonSpeech(text))
+        return if (config.removeEllipses) stripEllipses(text, french) else text
     }
 
     /** [text] in the language's own Indic script, with [TextProcConfig.foldIndicScripts]. */
@@ -345,6 +347,19 @@ class TextPipeline(val config: TextProcConfig) {
          * other token (#105; Canary 1B v2 did in 70 of #109's clips before sherpa patch 0009).
          */
         val SPECIAL_TOKEN_RECOGNIZERS = setOf(Recognizer.QWEN3, Recognizer.CANARY, Recognizer.ANY)
+
+        // Three or more dots, or the ellipsis character, with the spaces around them.
+        val ELLIPSIS = Regex("\\s*(?:\\.{3,}|…+)\\s*")
+
+        /**
+         * Deletes every ellipsis: "I was... thinking" → "I was thinking", "Wait..." → "Wait",
+         * "So..., yes" → "So, yes". A single full stop and ".NET" stay.
+         */
+        fun stripEllipses(s: String, french: Boolean): String {
+            if (!s.contains("...") && !s.contains('…')) return s
+            val t = ELLIPSIS.replace(s, " ").trim()
+            return (if (french) SPACE_BEFORE_PUNCT_FR else SPACE_BEFORE_PUNCT).replace(t, "")
+        }
 
         /** A chat-template token such as `<|endoftext|>` or `<|im_end|>`. */
         val SPECIAL_TOKEN = Regex("<\\|[^|<>\\s]{1,40}\\|>")

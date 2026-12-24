@@ -234,6 +234,8 @@
     <string name="cleanup_itn_desc">“Twenty five percent”는 “25%”로, “nine thirty pm”은 “9:30 pm”으로 바뀝니다. “three boxes”처럼 작은 수는 단어로 둡니다.</string>
     <string name="cleanup_capitalize">문장 첫 글자 대문자로</string>
     <string name="cleanup_capitalize_desc">각 문장과 줄의 첫 글자를 대문자로 씁니다. 소문자로 바꾸는 일은 없습니다.</string>
+    <string name="cleanup_ellipses">말줄임표 삭제</string>
+    <string name="cleanup_ellipses_desc">말을 멈추거나 문장을 끝맺지 않을 때 엔진이 쓰는 말줄임표를 삭제합니다.</string>
     <string name="cleanup_dictionary">대체 사전</string>
     <string name="cleanup_dictionary_desc_none">앱이 계속 잘못 알아듣는 단어를 고칩니다.</string>
     <plurals name="cleanup_dictionary_desc">

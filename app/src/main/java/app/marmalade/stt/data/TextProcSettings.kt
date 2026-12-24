@@ -26,6 +26,8 @@ interface TextProcSettings {
 
     suspend fun setRemoveFillers(on: Boolean)
 
+    suspend fun setRemoveEllipses(on: Boolean)
+
     suspend fun setSpokenCommands(on: Boolean)
 
     suspend fun setSpokenPunctuation(on: Boolean)

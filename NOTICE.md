@@ -288,6 +288,10 @@ their original header; our own patches say so in theirs:
   `offline-recognizer-canary-impl.h` and its test, and to a comment in
   `language-set.h`, which lets Canary 1B v2 choose the language among a given
   set.
+- `0020-nemo-greedy-latin-script-only.patch`: our own change to
+  `offline-transducer-greedy-search-nemo-decoder.{h,cc}` and
+  `offline-recognizer-transducer-nemo-impl.h`: the NeMo greedy decoder never
+  chooses a token with a Greek or Cyrillic letter.
 
 Ten files of sherpa-onnx's Kotlin API are vendored in
 `app/src/main/java/com/k2fsa/sherpa/onnx/`. `OfflineStream.kt` (`cancel()`,

@@ -29,6 +29,7 @@ class LivePipelineTest {
     private class FakeSettings(initial: TextProcConfig) : TextProcSettings {
         override val config = MutableStateFlow(initial)
         override suspend fun setRemoveFillers(on: Boolean) = Unit
+        override suspend fun setRemoveEllipses(on: Boolean) = Unit
         override suspend fun setSpokenCommands(on: Boolean) = Unit
         override suspend fun setSpokenPunctuation(on: Boolean) = Unit
         override suspend fun setNumbersAsDigits(on: Boolean) = Unit

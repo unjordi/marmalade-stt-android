@@ -237,6 +237,8 @@
     <string name="cleanup_itn_desc">”Twenty five percent” blir ”25%”, ”nine thirty pm” blir ”9:30 pm”. Små tal som ”three boxes” förblir ord.</string>
     <string name="cleanup_capitalize">Stor bokstav i början av meningar</string>
     <string name="cleanup_capitalize_desc">Stor bokstav i början av varje mening och rad. Inget görs någonsin om till små bokstäver.</string>
+    <string name="cleanup_ellipses">Ta bort ellipser</string>
+    <string name="cleanup_ellipses_desc">Tar bort de tre punkter som motorn skriver när du gör en paus eller lämnar meningen oavslutad.</string>
     <string name="cleanup_dictionary">Ersättningsordlista</string>
     <string name="cleanup_dictionary_desc_none">Rätta ord som appen ofta uppfattar fel.</string>
     <plurals name="cleanup_dictionary_desc">

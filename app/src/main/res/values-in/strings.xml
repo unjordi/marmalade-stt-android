@@ -235,6 +235,8 @@
     <string name="cleanup_itn_desc">“Twenty five percent” menjadi “25%”, “nine thirty pm” menjadi “9:30 pm”. Angka kecil seperti “three boxes” tetap berupa kata.</string>
     <string name="cleanup_capitalize">Huruf kapital di awal kalimat</string>
     <string name="cleanup_capitalize_desc">Huruf kapital di awal setiap kalimat dan baris. Tidak ada huruf yang diubah menjadi huruf kecil.</string>
+    <string name="cleanup_ellipses">Hapus elipsis</string>
+    <string name="cleanup_ellipses_desc">Menghapus tiga titik yang ditulis mesin saat Anda berhenti sejenak atau menggantung kalimat.</string>
     <string name="cleanup_dictionary">Kamus penggantian</string>
     <string name="cleanup_dictionary_desc_none">Perbaiki kata yang terus-menerus salah dikenali aplikasi.</string>
     <plurals name="cleanup_dictionary_desc">

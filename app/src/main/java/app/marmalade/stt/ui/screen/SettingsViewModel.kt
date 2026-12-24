@@ -179,6 +179,7 @@ class SettingsViewModel @Inject constructor(
     fun setCapitalizeSentences(on: Boolean) = save { textProc.setCapitalizeSentences(on) }
 
     fun setRemoveTrailingPeriod(on: Boolean) = save { textProc.setRemoveTrailingPeriod(on) }
+    fun setRemoveEllipses(on: Boolean) = save { textProc.setRemoveEllipses(on) }
 
     fun saveFailedShown() {
         _saveFailed.value = false

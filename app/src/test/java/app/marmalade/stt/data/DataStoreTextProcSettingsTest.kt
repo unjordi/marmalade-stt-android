@@ -68,6 +68,7 @@ class DataStoreTextProcSettingsTest {
         )
         settings(openStore()).apply {
             setRemoveFillers(false)
+            setRemoveEllipses(false)
             setSpokenCommands(true)
             setSpokenPunctuation(true)
             setNumbersAsDigits(false)
@@ -79,6 +80,7 @@ class DataStoreTextProcSettingsTest {
 
         val expected = TextProcConfig(
             removeFillers = false,
+            removeEllipses = false,
             spokenCommands = true,
             spokenPunctuation = true,
             numbersAsDigits = false,

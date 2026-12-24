@@ -215,6 +215,7 @@ fun SettingsScreen(
                     onNumbersAsDigitsChange = viewModel::setNumbersAsDigits,
                     onCapitalizeSentencesChange = viewModel::setCapitalizeSentences,
                     onRemoveTrailingPeriodChange = viewModel::setRemoveTrailingPeriod,
+                    onRemoveEllipsesChange = viewModel::setRemoveEllipses,
                     onOpenDictionary = onNavigateToDictionary,
                     onOpenSnippets = onNavigateToSnippets,
                 )

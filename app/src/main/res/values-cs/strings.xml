@@ -237,6 +237,8 @@
     <string name="cleanup_itn_desc">Z „Twenty five percent“ se stane „25%“, z „nine thirty pm“ se stane „9:30 pm“. Malá čísla jako „three boxes“ zůstanou slovy.</string>
     <string name="cleanup_capitalize">Velká písmena na začátku vět</string>
     <string name="cleanup_capitalize_desc">Velké písmeno na začátku každé věty a řádku. Nic se nikdy nepřevádí na malá písmena.</string>
+    <string name="cleanup_ellipses">Odstranit výpustky</string>
+    <string name="cleanup_ellipses_desc">Smaže tři tečky, které modul napíše, když se odmlčíte nebo větu nedokončíte.</string>
     <string name="cleanup_dictionary">Slovník náhrad</string>
     <string name="cleanup_dictionary_desc_none">Opravte slova, která aplikace opakovaně rozpoznává špatně.</string>
     <plurals name="cleanup_dictionary_desc">

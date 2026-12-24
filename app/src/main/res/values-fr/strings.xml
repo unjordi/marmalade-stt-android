@@ -234,6 +234,8 @@
     <string name="cleanup_itn_desc">«&#160;Twenty five percent&#160;» devient «&#160;25%&#160;», «&#160;nine thirty pm&#160;» devient «&#160;9:30 pm&#160;». Les petits nombres comme «&#160;three boxes&#160;» restent en lettres.</string>
     <string name="cleanup_capitalize">Majuscules en début de phrase</string>
     <string name="cleanup_capitalize_desc">Une majuscule au début de chaque phrase et de chaque ligne. Rien n\'est jamais mis en minuscules.</string>
+    <string name="cleanup_ellipses">Supprimer les points de suspension</string>
+    <string name="cleanup_ellipses_desc">Efface les trois points que le moteur écrit quand vous faites une pause ou laissez la phrase en suspens.</string>
     <string name="cleanup_dictionary">Dictionnaire de remplacement</string>
     <string name="cleanup_dictionary_desc_none">Corrigez les mots que l\'application transcrit toujours mal.</string>
     <plurals name="cleanup_dictionary_desc">

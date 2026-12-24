@@ -235,6 +235,8 @@
     <string name="cleanup_itn_desc">“Twenty five percent”, “25%” olur; “nine thirty pm”, “9:30 pm” olur. “three boxes” gibi küçük sayılar kelime olarak kalır.</string>
     <string name="cleanup_capitalize">Cümleleri büyük harfle başlat</string>
     <string name="cleanup_capitalize_desc">Her cümlenin ve satırın başında büyük harf. Hiçbir harf küçültülmez.</string>
+    <string name="cleanup_ellipses">Üç noktaları kaldır</string>
+    <string name="cleanup_ellipses_desc">Duraksadığınızda veya cümleyi yarım bıraktığınızda motorun yazdığı üç noktayı siler.</string>
     <string name="cleanup_dictionary">Değiştirme sözlüğü</string>
     <string name="cleanup_dictionary_desc_none">Uygulamanın sürekli yanlış anladığı kelimeleri düzeltin.</string>
     <plurals name="cleanup_dictionary_desc">
