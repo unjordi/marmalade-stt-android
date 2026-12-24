@@ -292,6 +292,11 @@ their original header; our own patches say so in theirs:
   `offline-transducer-greedy-search-nemo-decoder.{h,cc}` and
   `offline-recognizer-transducer-nemo-impl.h`: the NeMo greedy decoder never
   chooses a token with a Greek or Cyrillic letter.
+- `0021-nemo-beam-pre-split-hotwords.patch`: our own change to `utils.cc`,
+  `offline-transducer-modified-beam-search-nemo-decoder.{h,cc}` and
+  `offline-recognizer-transducer-nemo-impl.h`: hotwords can be given already
+  split into the model's tokens, and the NeMo beam search decoder never
+  chooses a token with a Greek or Cyrillic letter either.
 
 Ten files of sherpa-onnx's Kotlin API are vendored in
 `app/src/main/java/com/k2fsa/sherpa/onnx/`. `OfflineStream.kt` (`cancel()`,
