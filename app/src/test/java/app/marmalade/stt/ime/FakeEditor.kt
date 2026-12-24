@@ -63,12 +63,18 @@ internal class FakeEditor(text: String = "", private val maxLength: Int = Int.MA
         val key = when (event.keyCode) {
             KeyEvent.KEYCODE_DEL -> "DEL"
             KeyEvent.KEYCODE_FORWARD_DEL -> "FORWARD_DEL"
+            KeyEvent.KEYCODE_ENTER -> "ENTER"
             else -> event.keyCode.toString()
         }
         edit("key($key $action)")
         if (event.keyCode == KeyEvent.KEYCODE_DEL && event.action == KeyEvent.ACTION_DOWN && cursor > 0) {
             buf.deleteCharAt(cursor - 1)
             cursor--
+        }
+        // A multi-line EditText puts a line break in on Enter.
+        if (event.keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_DOWN) {
+            buf.insert(cursor, "\n")
+            cursor++
         }
         return true
     }

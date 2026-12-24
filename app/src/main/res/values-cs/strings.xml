@@ -195,6 +195,7 @@
     <string name="ime_cancel">Zpět na klávesnici</string>
     <string name="ime_done">Hotovo</string>
     <string name="ime_delete_word">Smazat slovo</string>
+    <string name="ime_enter">Enter</string>
     <string name="ime_headset_mic">Mikrofon náhlavní soupravy</string>
     <string name="ime_switched_to_phone_mic">Přepnuto na mikrofon telefonu</string>
     <string name="ime_pause">Pozastavit poslech</string>

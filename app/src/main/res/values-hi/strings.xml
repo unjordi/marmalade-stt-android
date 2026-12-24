@@ -193,6 +193,7 @@
     <string name="ime_cancel">कीबोर्ड पर वापस</string>
     <string name="ime_done">हो गया</string>
     <string name="ime_delete_word">शब्द मिटाएँ</string>
+    <string name="ime_enter">एंटर</string>
     <string name="ime_headset_mic">हेडसेट का माइक्रोफ़ोन</string>
     <string name="ime_switched_to_phone_mic">फ़ोन के माइक्रोफ़ोन पर स्विच किया गया</string>
     <string name="ime_pause">सुनना रोकें</string>

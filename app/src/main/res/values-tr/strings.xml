@@ -193,6 +193,7 @@
     <string name="ime_cancel">Klavyeye dön</string>
     <string name="ime_done">Bitti</string>
     <string name="ime_delete_word">Kelimeyi sil</string>
+    <string name="ime_enter">Enter</string>
     <string name="ime_headset_mic">Kulaklık mikrofonu</string>
     <string name="ime_switched_to_phone_mic">Telefonun mikrofonuna geçildi</string>
     <string name="ime_pause">Dinlemeyi duraklat</string>

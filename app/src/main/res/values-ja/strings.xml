@@ -192,6 +192,7 @@
     <string name="ime_cancel">キーボードに戻る</string>
     <string name="ime_done">完了</string>
     <string name="ime_delete_word">単語を削除</string>
+    <string name="ime_enter">Enter</string>
     <string name="ime_headset_mic">ヘッドセットのマイク</string>
     <string name="ime_switched_to_phone_mic">スマートフォンのマイクに切り替えました</string>
     <string name="ime_pause">聞き取りを一時停止</string>

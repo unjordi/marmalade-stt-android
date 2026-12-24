@@ -192,6 +192,7 @@
     <string name="ime_cancel">Quay lại bàn phím</string>
     <string name="ime_done">Xong</string>
     <string name="ime_delete_word">Xóa từ</string>
+    <string name="ime_enter">Enter</string>
     <string name="ime_headset_mic">Micrô của tai nghe</string>
     <string name="ime_switched_to_phone_mic">Đã chuyển sang micrô của điện thoại</string>
     <string name="ime_pause">Tạm dừng nghe</string>

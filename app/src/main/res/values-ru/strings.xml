@@ -194,6 +194,7 @@
     <string name="ime_cancel">Назад к клавиатуре</string>
     <string name="ime_done">Готово</string>
     <string name="ime_delete_word">Удалить слово</string>
+    <string name="ime_enter">Ввод</string>
     <string name="ime_headset_mic">Микрофон гарнитуры</string>
     <string name="ime_switched_to_phone_mic">Переключено на микрофон телефона</string>
     <string name="ime_pause">Приостановить прослушивание</string>

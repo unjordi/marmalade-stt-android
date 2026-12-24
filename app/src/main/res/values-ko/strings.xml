@@ -192,6 +192,7 @@
     <string name="ime_cancel">키보드로 돌아가기</string>
     <string name="ime_done">완료</string>
     <string name="ime_delete_word">단어 삭제</string>
+    <string name="ime_enter">엔터</string>
     <string name="ime_headset_mic">헤드셋 마이크</string>
     <string name="ime_switched_to_phone_mic">휴대전화 마이크로 전환됨</string>
     <string name="ime_pause">듣기 일시중지</string>

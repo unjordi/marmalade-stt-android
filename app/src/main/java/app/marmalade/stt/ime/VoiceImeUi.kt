@@ -13,8 +13,10 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -100,6 +102,18 @@ import kotlinx.coroutines.launch
 
 private val MIC_SIZE = 72.dp
 
+/** The room between Delete and Done, on a row at least [DONE_GAP_FROM] wide (a 360 dp phone has 328 dp). */
+private val DONE_GAP = 16.dp
+private val DONE_GAP_FROM = 324.dp
+
+/**
+ * The row width from which the Enter key shows: its side's keys (48 dp each) must end ~8 dp before
+ * the held mic (×1.12), with two keys on that side, and with three while the headset key shows.
+ * A 320 dp screen (a 288 dp row) has no room for it: there the row is as it was.
+ */
+private val ENTER_FROM = 300.dp
+private val ENTER_WITH_HEADSET_FROM = 396.dp
+
 /** How long a new panel takes the navigation bar's height from the screen: Compose hears of it within 0.1 s. */
 private const val FIRST_LAYOUT_MS = 1_000L
 
@@ -120,7 +134,7 @@ private fun bodyHeight(): Dp = previewHeight(previewTextStyle()) + BODY_PADDING 
 
 /**
  * The voice keyboard panel (#228, Max's pick K4, after the Marmalade
- * Assistant): the live partial, then Back to keyboard (and the headset mic
+ * Assistant): the live partial, then Back to keyboard, Enter (and the headset mic
  * key while a headset offers a mic, #246) · mic · delete · Done, then the
  * talk line under the mic. One key family: the mic is the shared [MicDisc]
  * (neutral until it listens), the side keys bare glyphs in the quiet ink.
@@ -143,6 +157,7 @@ fun VoiceImePanel(
     onOpenApp: () -> Unit,
     onDelete: () -> Unit,
     onHeadset: () -> Unit = {},
+    onEnter: () -> Unit = {},
 ) {
     MarmaladeSttTheme(appearance) {
         // A hairline along the top sets the panel off the app above it (#84).
@@ -176,7 +191,10 @@ fun VoiceImePanel(
                 // and Done keep their 48 dp on a narrow screen (a large Display
                 // size) instead of being squeezed. Declared in visual order, for
                 // Tab and the d-pad; zIndex keeps the side keys drawn over the halo.
-                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                BoxWithConstraints(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    // Room between Delete and Done where the row has it, so a missed Delete isn't Done.
+                    val doneGap = if (maxWidth >= DONE_GAP_FROM) DONE_GAP else 0.dp
+                    val showEnter = maxWidth >= if (state.headset != HeadsetKey.HIDDEN) ENTER_WITH_HEADSET_FROM else ENTER_FROM
                     // The headset mic key (#246, Max's placement A) beside Back to keyboard: two
                     // keys each side, and nothing moves when it comes or goes.
                     Row(
@@ -184,6 +202,17 @@ fun VoiceImePanel(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         SideKey(MarmaladeIcons.Keyboard, stringResource(R.string.ime_cancel), onClick = onCancel)
+                        // On this side, away from Delete and Done: in a messenger it sends.
+                        // Disabled while a partial shows, as Delete: that utterance isn't in the text yet.
+                        // Not on a row too narrow to keep it and the headset key clear of the mic.
+                        if (showEnter) {
+                            SideKey(
+                                MarmaladeIcons.Return,
+                                stringResource(R.string.ime_enter),
+                                onClick = onEnter,
+                                enabled = state.partial.isEmpty(),
+                            )
+                        }
                         if (state.headset != HeadsetKey.HIDDEN) {
                             HeadsetMicKey(on = state.headset == HeadsetKey.ON, onClick = onHeadset)
                         }
@@ -200,14 +229,16 @@ fun VoiceImePanel(
                             onLock = onMicLock,
                         ),
                     )
-                    // Delete and Done touch (their 48 dp targets side by side): on a
-                    // 320 dp screen that keeps ~8 dp between the held mic (×1.12) and
-                    // Delete's target, so a missed push-to-talk hold isn't a held delete.
+                    // On a 320 dp screen Delete and Done touch (their 48 dp targets side by
+                    // side): that keeps ~8 dp between the held mic (×1.12) and Delete's
+                    // target, so a missed push-to-talk hold isn't a held delete. A wider
+                    // screen keeps that distance and puts [doneGap] between the two.
                     Row(
                         modifier = Modifier.align(Alignment.CenterEnd).zIndex(1f),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         DeleteKey(enabled = state.partial.isEmpty(), onDelete = onDelete)
+                        Spacer(Modifier.width(doneGap))
                         SideKey(Icons.Filled.Check, stringResource(R.string.ime_done), onClick = onDone)
                     }
                 }

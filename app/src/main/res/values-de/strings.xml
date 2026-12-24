@@ -194,6 +194,7 @@
     <string name="ime_cancel">Zurück zur Tastatur</string>
     <string name="ime_done">Fertig</string>
     <string name="ime_delete_word">Wort löschen</string>
+    <string name="ime_enter">Eingabe</string>
     <string name="ime_headset_mic">Headset-Mikrofon</string>
     <string name="ime_switched_to_phone_mic">Zum Mikrofon des Telefons gewechselt</string>
     <string name="ime_pause">Zuhören pausieren</string>

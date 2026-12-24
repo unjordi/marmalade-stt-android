@@ -192,6 +192,7 @@
     <string name="ime_cancel">Volver al teclado</string>
     <string name="ime_done">Listo</string>
     <string name="ime_delete_word">Borrar palabra</string>
+    <string name="ime_enter">Enter</string>
     <string name="ime_headset_mic">Micrófono de los auriculares</string>
     <string name="ime_switched_to_phone_mic">Se cambió al micrófono del teléfono</string>
     <string name="ime_pause">Pausar la escucha</string>

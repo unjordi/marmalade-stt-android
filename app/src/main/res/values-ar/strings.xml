@@ -193,6 +193,7 @@
     <string name="ime_cancel">العودة إلى لوحة المفاتيح</string>
     <string name="ime_done">تم</string>
     <string name="ime_delete_word">حذف كلمة</string>
+    <string name="ime_enter">إدخال</string>
     <string name="ime_headset_mic">ميكروفون السماعة</string>
     <string name="ime_switched_to_phone_mic">تم التبديل إلى ميكروفون الهاتف</string>
     <string name="ime_pause">إيقاف الاستماع مؤقتًا</string>

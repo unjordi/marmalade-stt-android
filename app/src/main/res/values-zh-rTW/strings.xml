@@ -192,6 +192,7 @@
     <string name="ime_cancel">返回鍵盤</string>
     <string name="ime_done">完成</string>
     <string name="ime_delete_word">刪除字詞</string>
+    <string name="ime_enter">Enter</string>
     <string name="ime_headset_mic">耳機麥克風</string>
     <string name="ime_switched_to_phone_mic">已切換至手機麥克風</string>
     <string name="ime_pause">暫停聆聽</string>

@@ -298,6 +298,7 @@ class VoiceInputService :
                         onMicLock = ::onMicLock,
                         onDone = ::onDone,
                         onDelete = writer::deleteWord,
+                        onEnter = { writer.enter { sendDefaultEditorAction(true) } },
                         onHeadset = ::onHeadset,
                         onAllowMic = { startActivityInNewTask(Intent(this@VoiceInputService, MicPermissionActivity::class.java)) },
                         onOpenApp = { startActivityInNewTask(MainActivity.openIntent(this@VoiceInputService)) },

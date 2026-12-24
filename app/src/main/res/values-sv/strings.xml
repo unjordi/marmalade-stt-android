@@ -195,6 +195,7 @@
     <string name="ime_cancel">Tillbaka till tangentbordet</string>
     <string name="ime_done">Klar</string>
     <string name="ime_delete_word">Radera ord</string>
+    <string name="ime_enter">Retur</string>
     <string name="ime_headset_mic">Headsetets mikrofon</string>
     <string name="ime_switched_to_phone_mic">Bytte till telefonens mikrofon</string>
     <string name="ime_pause">Pausa lyssningen</string>
