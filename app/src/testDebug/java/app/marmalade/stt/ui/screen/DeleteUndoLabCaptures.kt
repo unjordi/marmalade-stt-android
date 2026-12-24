@@ -173,6 +173,7 @@ class DeleteUndoLabCaptures {
         override suspend fun setNumbersAsDigits(on: Boolean) = Unit
         override suspend fun setCapitalizeSentences(on: Boolean) = Unit
         override suspend fun setRemoveTrailingPeriod(on: Boolean) = Unit
+        override suspend fun setRemoveEllipses(on: Boolean) = Unit
         override suspend fun setReplacements(rules: List<Replacement>) = Unit
     }
 
