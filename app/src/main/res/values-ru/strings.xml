@@ -236,6 +236,8 @@
     <string name="cleanup_itn_desc">«Twenty five percent» превращается в «25%», «nine thirty pm» — в «9:30 pm». Небольшие числа, как в «three boxes», остаются словами.</string>
     <string name="cleanup_capitalize">Предложения с заглавной буквы</string>
     <string name="cleanup_capitalize_desc">Заглавная буква в начале каждого предложения и строки. Заглавные буквы никогда не заменяются строчными.</string>
+    <string name="cleanup_ellipses">Удалять многоточия</string>
+    <string name="cleanup_ellipses_desc">Удаляет три точки, которые движок пишет, когда вы делаете паузу или не заканчиваете фразу.</string>
     <string name="cleanup_dictionary">Словарь замен</string>
     <string name="cleanup_dictionary_desc_none">Исправление слов, которые приложение постоянно путает.</string>
     <plurals name="cleanup_dictionary_desc">

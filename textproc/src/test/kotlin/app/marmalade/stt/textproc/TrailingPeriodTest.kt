@@ -10,7 +10,8 @@ import kotlin.test.fail
  * Dictate do, carrying [TextEdit.held] from one to the next.
  */
 class TrailingPeriodTest {
-    private val on = TextProcConfig(removeTrailingPeriod = true)
+    // The dots these cases keep are the recogniser's: the ellipsis removal is off here.
+    private val on = TextProcConfig(removeTrailingPeriod = true, removeEllipses = false)
 
     /** [utterances] committed in order onto [before], as one session, each with the last edit's held stop. */
     private fun dictate(

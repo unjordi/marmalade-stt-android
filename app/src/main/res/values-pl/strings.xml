@@ -236,6 +236,8 @@
     <string name="cleanup_itn_desc">„Twenty five percent” zmienia się w „25%”, „nine thirty pm” w „9:30 pm”. Małe liczby, jak w „three boxes”, zostają słowami.</string>
     <string name="cleanup_capitalize">Wielka litera na początku zdania</string>
     <string name="cleanup_capitalize_desc">Wielka litera na początku każdego zdania i wiersza. Nic nigdy nie jest zamieniane na małe litery.</string>
+    <string name="cleanup_ellipses">Usuń wielokropki</string>
+    <string name="cleanup_ellipses_desc">Usuwa trzy kropki, które silnik zapisuje, gdy robisz pauzę lub urywasz zdanie.</string>
     <string name="cleanup_dictionary">Słownik zamian</string>
     <string name="cleanup_dictionary_desc_none">Poprawiaj słowa, które aplikacja ciągle myli.</string>
     <plurals name="cleanup_dictionary_desc">

@@ -236,6 +236,8 @@
     <string name="cleanup_itn_desc">„Twenty five percent“ wird zu „25%“, „nine thirty pm“ zu „9:30 pm“. Kleine Zahlen wie „three boxes“ bleiben Wörter.</string>
     <string name="cleanup_capitalize">Satzanfänge großschreiben</string>
     <string name="cleanup_capitalize_desc">Ein Großbuchstabe am Anfang jedes Satzes und jeder Zeile. Kleingeschrieben wird nie etwas.</string>
+    <string name="cleanup_ellipses">Auslassungspunkte entfernen</string>
+    <string name="cleanup_ellipses_desc">Löscht die drei Punkte, die die Engine schreibt, wenn du eine Pause machst oder den Satz offen lässt.</string>
     <string name="cleanup_dictionary">Ersetzungswörterbuch</string>
     <!-- „die die“ is correct German (relative pronoun, then article) -->
     <string name="cleanup_dictionary_desc_none" tools:ignore="Typos">Korrigiere Wörter, die die App immer wieder falsch versteht.</string>

@@ -420,6 +420,34 @@ class TextPipelineTest {
     ))
 
     /** #41: the English-only rules are skipped for other languages; the rest runs everywhere. */
+    @Test fun ellipses() {
+        val es = TextProcConfig(language = "es", recognizer = Recognizer.OTHER)
+        val kept = es.copy(removeEllipses = false)
+        run(listOf(
+            case("trailing dots after a pause go", "Voy a la tienda...", "Voy a la tienda", config = es),
+            case("the ellipsis character goes too", "Voy a la tienda…", "Voy a la tienda", config = es),
+            case("in the middle the words join with one space", "Estaba pensando... que sí.", "Estaba pensando que sí.", config = es),
+            case("at the start", "...y luego vemos.", "Y luego vemos.", config = es),
+            case("before a comma", "Bueno..., ya.", "Bueno, ya.", config = es),
+            case("more than three dots", "Pues..... no sé", "Pues no sé", config = es),
+            case("an utterance of only dots adds nothing", "...", "Hola", before = "Hola", config = es),
+            Case("the next utterance continues the sentence", listOf("Mañana vamos...", "al cine."), "Mañana vamos al cine.", config = es),
+            case("English too", "I was thinking... maybe not.", "I was thinking maybe not."),
+            // What must stay.
+            case("a full stop stays", "Ya llegué.", "Ya llegué.", config = es),
+            case(".NET keeps its dot", "Uso .NET... diario", "Uso .NET diario", config = es),
+            case("a decimal and a version stay", "Mide 3.5 y es la 1.2.3", "Mide 3.5 y es la 1.2.3", config = es),
+            case("typed text before the cursor is not touched", "sigo", "Espera... sigo", before = "Espera...", config = es),
+            case("a snippet keeps its own dots", "firma", "Saludos...",
+                config = es.copy(snippets = listOf(Snippet("firma", "Saludos...")))),
+            case("a replacement keeps its own dots", "etcétera", "Etc…",
+                config = es.copy(replacements = listOf(Replacement("etcétera", "Etc…")))),
+            case("off: the dots stay", "Voy a la tienda...", "Voy a la tienda...", config = kept),
+        ))
+        assertEquals("Voy a la tienda", TextPipeline(es).cleanPartial("Voy a la tienda..."))
+        assertEquals("Voy a la tienda...", TextPipeline(kept).cleanPartial("Voy a la tienda..."))
+    }
+
     @Test fun languages() {
         val de = TextProcConfig(language = "de", spokenPunctuation = true)
         val fr = TextProcConfig(language = "fr", spokenPunctuation = true)
@@ -500,7 +528,7 @@ class TextPipelineTest {
             case("ja: nothing after !", "すごい!", "すごい!", config = ja),
             case("ja: nothing after 、", "それで、", "それで、", config = ja),
             case("ja: nothing after a closing quote", "彼は「はい」", "彼は「はい」", config = ja),
-            case("ja: nothing after …", "それは…", "それは…", config = ja),
+            case("ja: nothing after …", "それは…", "それは…", config = ja.copy(removeEllipses = false)),
             // Snippets.
             case("ja: nothing after a snippet", "連絡先は、メール", "連絡先は、max@example.com", config = jaSnippet),
             case("ja: a snippet's letters are not acronyms", "住所 メール", "東京都 max@example.com", config = jaSnippet),
@@ -573,7 +601,8 @@ class TextPipelineTest {
         case("new line", "Dear John, new line, thanks for everything.", "Dear John,\nThanks for everything."),
         case("new line drops Whisper's period before it (#99)", "Hello. New line. How are you?", "Hello\nHow are you?"),
         case("new line keeps ? and !", "Really? New line. Yes!", "Really?\nYes!"),
-        case("new line keeps an ellipsis", "Wait... new line more", "Wait...\nMore"),
+        case("new line keeps a kept ellipsis", "Wait... new line more", "Wait...\nMore",
+            config = TextProcConfig(removeEllipses = false)),
         case("new line keeps a period already in the field", "New line. World.", "Hello.\nWorld.", before = "Hello."),
         case("new line keeps an abbreviation's period", "We meet at 9 a.m. New line. Bring coffee.", "We meet at 9 a.m.\nBring coffee."),
         case("new line keeps U.S.", "I live in the U.S. New line. Ok.", "I live in the U.S.\nOk."),
@@ -892,7 +921,8 @@ class TextPipelineTest {
     @Test fun joiningAndCapitalisation() = run(listOf(
         Case("two utterances get a space", listOf("Hello there.", "how are you?"), "Hello there. How are you?"),
         Case("mid-sentence join keeps case", listOf("I went to the", "Store."), "I went to the Store."),
-        Case("after an ellipsis no capital", listOf("I was thinking...", "maybe not."), "I was thinking... maybe not."),
+        Case("after a kept ellipsis no capital", listOf("I was thinking...", "maybe not."), "I was thinking... maybe not.",
+            config = TextProcConfig(removeEllipses = false)),
         Case("after a new line capital", listOf("Hi new line", "there"), "Hi\nThere"),
         case("existing trailing space not doubled", "world", "Hello world", before = "Hello "),
         case("capital after typed sentence", "and more", "Done. And more", before = "Done."),

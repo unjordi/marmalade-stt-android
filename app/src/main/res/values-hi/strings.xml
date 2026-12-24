@@ -235,6 +235,8 @@
     <string name="cleanup_itn_desc">“Twenty five percent” को “25%” और “nine thirty pm” को “9:30 pm” लिखा जाता है। “three boxes” जैसी छोटी संख्याएँ शब्दों में ही रहती हैं।</string>
     <string name="cleanup_capitalize">वाक्य कैपिटल अक्षर से शुरू करें</string>
     <string name="cleanup_capitalize_desc">हर वाक्य और लाइन की शुरुआत में कैपिटल अक्षर। कुछ भी कभी छोटे अक्षरों में नहीं बदला जाता।</string>
+    <string name="cleanup_ellipses">पदलोप चिह्न हटाएँ</string>
+    <string name="cleanup_ellipses_desc">वे तीन बिंदु हटाता है जो इंजन आपके रुकने या वाक्य अधूरा छोड़ने पर लिखता है।</string>
     <string name="cleanup_dictionary">शब्द बदलने का शब्दकोश</string>
     <string name="cleanup_dictionary_desc_none">वे शब्द ठीक करें, जिन्हें ऐप बार-बार गलत लिखता है।</string>
     <plurals name="cleanup_dictionary_desc">

@@ -234,6 +234,8 @@
     <string name="cleanup_itn_desc">“Twenty five percent” vira “25%”, “nine thirty pm” vira “9:30 pm”. Números pequenos, como “three boxes”, ficam por extenso.</string>
     <string name="cleanup_capitalize">Iniciar frases com maiúscula</string>
     <string name="cleanup_capitalize_desc">Letra maiúscula no início de cada frase e linha. Nada é passado para minúscula.</string>
+    <string name="cleanup_ellipses">Remover reticências</string>
+    <string name="cleanup_ellipses_desc">Apaga os três pontos que o mecanismo escreve quando você faz uma pausa ou deixa a frase no ar.</string>
     <string name="cleanup_dictionary">Dicionário de substituições</string>
     <string name="cleanup_dictionary_desc_none">Corrija palavras que o app sempre erra.</string>
     <plurals name="cleanup_dictionary_desc">

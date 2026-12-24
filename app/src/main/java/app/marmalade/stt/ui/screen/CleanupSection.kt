@@ -35,6 +35,7 @@ internal fun CleanupSection(
     onNumbersAsDigitsChange: (Boolean) -> Unit,
     onCapitalizeSentencesChange: (Boolean) -> Unit,
     onRemoveTrailingPeriodChange: (Boolean) -> Unit,
+    onRemoveEllipsesChange: (Boolean) -> Unit,
     onOpenDictionary: () -> Unit,
     onOpenSnippets: () -> Unit,
 ) {
@@ -90,6 +91,12 @@ internal fun CleanupSection(
         supporting = stringResource(R.string.cleanup_trailing_period_desc),
         checked = config.removeTrailingPeriod,
         onCheckedChange = onRemoveTrailingPeriodChange,
+    )
+    SettingsSwitchRow(
+        label = stringResource(R.string.cleanup_ellipses),
+        supporting = stringResource(R.string.cleanup_ellipses_desc),
+        checked = config.removeEllipses,
+        onCheckedChange = onRemoveEllipsesChange,
     )
     val rules = config.replacements.size
     SettingsRow(

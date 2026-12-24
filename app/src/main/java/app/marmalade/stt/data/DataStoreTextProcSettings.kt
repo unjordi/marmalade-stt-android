@@ -51,6 +51,10 @@ class DataStoreTextProcSettings @Inject constructor(
         dataStore.edit { it[REMOVE_FILLERS] = on }
     }
 
+    override suspend fun setRemoveEllipses(on: Boolean) {
+        dataStore.edit { it[REMOVE_ELLIPSES] = on }
+    }
+
     override suspend fun setSpokenCommands(on: Boolean) {
         dataStore.edit { it[SPOKEN_COMMANDS] = on }
     }
@@ -80,6 +84,7 @@ class DataStoreTextProcSettings @Inject constructor(
     }
 
     private companion object {
+        val REMOVE_ELLIPSES = booleanPreferencesKey("cleanup_remove_ellipses")
         val SPOKEN_COMMANDS = booleanPreferencesKey("cleanup_spoken_commands")
         val SPOKEN_PUNCTUATION = booleanPreferencesKey("cleanup_spoken_punctuation")
         val NUMBERS_AS_DIGITS = booleanPreferencesKey("cleanup_numbers_as_digits")
@@ -96,6 +101,7 @@ class DataStoreTextProcSettings @Inject constructor(
             // phantomFilter: always the default, NEAR_SILENT (#42). A value
             // stored under "cleanup_phantom_filter" before #42 is ignored.
             removeFillers = this[REMOVE_FILLERS] ?: DEFAULTS.removeFillers,
+            removeEllipses = this[REMOVE_ELLIPSES] ?: DEFAULTS.removeEllipses,
             spokenCommands = spokenCommands,
             // Punctuation words belong to Voice commands (#42): off while it
             // is off, the stored choice kept for when it's back on.

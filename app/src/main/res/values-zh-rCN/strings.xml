@@ -234,6 +234,8 @@
     <string name="cleanup_itn_desc">“Twenty five percent”会变成“25%”，“nine thirty pm”会变成“9:30 pm”。像“three boxes”这样较小的数字仍写成单词。</string>
     <string name="cleanup_capitalize">句首大写</string>
     <string name="cleanup_capitalize_desc">每个句子和每行的开头使用大写字母。绝不会把字母改成小写。</string>
+    <string name="cleanup_ellipses">删除省略号</string>
+    <string name="cleanup_ellipses_desc">删除您停顿或话没说完时引擎写下的省略号。</string>
     <string name="cleanup_dictionary">替换词典</string>
     <string name="cleanup_dictionary_desc_none">纠正应用总是识别错的词。</string>
     <plurals name="cleanup_dictionary_desc">

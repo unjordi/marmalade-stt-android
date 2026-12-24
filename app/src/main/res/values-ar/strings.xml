@@ -235,6 +235,8 @@
     <string name="cleanup_itn_desc">تتحوّل «Twenty five percent» إلى «&#x2066;25%&#x2069;»، و«nine thirty pm» إلى «&#x2066;9:30 pm&#x2069;». أما الأعداد الصغيرة مثل «three boxes» فتبقى كلمات.</string>
     <string name="cleanup_capitalize">بدء الجمل بحرف كبير</string>
     <string name="cleanup_capitalize_desc">حرف كبير في بداية كل جملة وكل سطر. لا يتحوّل أي حرف إلى حرف صغير أبدًا.</string>
+    <string name="cleanup_ellipses">إزالة علامات الحذف</string>
+    <string name="cleanup_ellipses_desc">يحذف النقاط الثلاث التي يكتبها المحرك عندما تتوقف أو تترك الجملة معلقة.</string>
     <string name="cleanup_dictionary">قاموس الاستبدال</string>
     <string name="cleanup_dictionary_desc_none">صحّح الكلمات التي يخطئ فيها التطبيق باستمرار.</string>
     <plurals name="cleanup_dictionary_desc">

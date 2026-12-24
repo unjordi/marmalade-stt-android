@@ -272,6 +272,8 @@
     <string name="cleanup_itn_desc">“Twenty five percent” becomes “25%”, “nine thirty pm” becomes “9:30 pm”. Small numbers like “three boxes” stay as words.</string>
     <string name="cleanup_capitalize">Capitalize sentences</string>
     <string name="cleanup_capitalize_desc">A capital letter at the start of each sentence and line. Nothing is ever lowercased.</string>
+    <string name="cleanup_ellipses">Remove ellipses</string>
+    <string name="cleanup_ellipses_desc">Deletes the three dots the engine writes when you pause or trail off.</string>
     <string name="cleanup_dictionary">Replacement dictionary</string>
     <string name="cleanup_dictionary_desc_none">Fix words the app keeps getting wrong.</string>
     <plurals name="cleanup_dictionary_desc">

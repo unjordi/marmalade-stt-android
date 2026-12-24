@@ -237,6 +237,8 @@
     <string name="cleanup_itn_desc">“Twenty five percent” wordt “25%”, “nine thirty pm” wordt “9:30 pm”. Kleine getallen zoals “three boxes” blijven woorden.</string>
     <string name="cleanup_capitalize">Zinnen met een hoofdletter beginnen</string>
     <string name="cleanup_capitalize_desc">Een hoofdletter aan het begin van elke zin en regel. Er wordt nooit iets naar kleine letters omgezet.</string>
+    <string name="cleanup_ellipses">Beletseltekens verwijderen</string>
+    <string name="cleanup_ellipses_desc">Verwijdert de drie puntjes die de engine schrijft als je pauzeert of je zin niet afmaakt.</string>
     <string name="cleanup_dictionary">Vervangingswoordenboek</string>
     <string name="cleanup_dictionary_desc_none">Verbeter woorden die de app steeds verkeerd verstaat.</string>
     <plurals name="cleanup_dictionary_desc">
