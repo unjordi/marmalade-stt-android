@@ -120,6 +120,16 @@
     <string name="settings_speech">Tal</string>
     <string name="settings_speech_keep_loaded">Håll motorn redo</string>
     <string name="settings_speech_keep_loaded_desc">Börjar lyssna snabbare. Värt att aktivera om du använder röstinmatning ofta, till exempel för tillgänglighet. Använder ungefär 0,6 till 3 GB minne medan appen är öppen, beroende på motor.</string>
+    <string name="settings_own_vocabulary">Eget ordförråd</string>
+    <string name="settings_own_vocabulary_desc">Motorn föredrar orden i din personliga ordlista och i en lista som du importerar. Igenkänningen blir lite långsammare.</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s stöder inte detta.</string>
+    <string name="settings_own_vocabulary_dictionary_count">Från din personliga ordlista: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">Från din importerade lista: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">Ingen lista importerad</string>
+    <string name="settings_own_vocabulary_import">Importera lista</string>
+    <string name="settings_own_vocabulary_remove">Ta bort lista</string>
+    <string name="settings_own_vocabulary_refresh">Uppdatera</string>
+    <string name="settings_own_vocabulary_import_failed">Det gick inte att läsa filen. Välj en textfil med ett ord eller en fras per rad.</string>
     <!-- Settings → End of speech -->
     <string name="settings_end">Talets slut</string>
     <string name="settings_end_keyboard">Rösttangentbord</string>

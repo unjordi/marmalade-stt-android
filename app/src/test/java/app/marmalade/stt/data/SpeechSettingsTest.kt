@@ -50,6 +50,16 @@ class SpeechSettingsTest {
         assertFalse(settings.current().keepModelLoaded)
     }
 
+    @Test
+    fun `own vocabulary is off by default and saves both ways`() = runBlocking {
+        assertFalse(settings.current().ownVocabulary)
+        settings.setOwnVocabulary(true)
+        assertTrue(settings.current().ownVocabulary)
+        assertTrue(SpeechSettings(store).current().ownVocabulary)
+        settings.setOwnVocabulary(false)
+        assertFalse(settings.current().ownVocabulary)
+    }
+
     /** #209: the cleanup switch is stored by the cleanup settings and read here for Cohere's mode. */
     @Test
     fun `Remove filler words as the cleanup settings save it`() = runBlocking {

@@ -117,6 +117,16 @@
     <string name="settings_speech">Giọng nói</string>
     <string name="settings_speech_keep_loaded">Giữ công cụ sẵn sàng</string>
     <string name="settings_speech_keep_loaded_desc">Bắt đầu nghe nhanh hơn. Nên bật nếu bạn thường xuyên nhập bằng giọng nói, chẳng hạn vì lý do hỗ trợ tiếp cận. Dùng khoảng 0,6 đến 3 GB bộ nhớ khi ứng dụng đang mở, tùy theo công cụ.</string>
+    <string name="settings_own_vocabulary">Từ vựng riêng</string>
+    <string name="settings_own_vocabulary_desc">Công cụ sẽ ưu tiên các từ trong từ điển cá nhân của bạn và trong danh sách bạn nhập. Việc nhận dạng sẽ chậm hơn một chút.</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s không hỗ trợ tính năng này.</string>
+    <string name="settings_own_vocabulary_dictionary_count">Từ từ điển cá nhân: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">Từ danh sách đã nhập: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">Chưa nhập danh sách nào</string>
+    <string name="settings_own_vocabulary_import">Nhập danh sách</string>
+    <string name="settings_own_vocabulary_remove">Xóa danh sách</string>
+    <string name="settings_own_vocabulary_refresh">Làm mới</string>
+    <string name="settings_own_vocabulary_import_failed">Không đọc được tệp đó. Hãy chọn một tệp văn bản có một từ hoặc cụm từ trên mỗi dòng.</string>
     <!-- Settings → End of speech -->
     <string name="settings_end">Cách dừng</string>
     <string name="settings_end_keyboard">Bàn phím giọng nói</string>

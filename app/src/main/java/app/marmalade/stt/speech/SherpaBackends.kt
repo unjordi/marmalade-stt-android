@@ -423,6 +423,10 @@ internal fun offlineEngineText(raw: String, unkIsFinalSigma: Boolean): String =
  * (#208), and what each decode is fed after the audio ([offlineDecodeInput]). Pure, so tests check those
  * decisions without native code; the private constructor makes [of] the only way to a plan, and the
  * transcriber needs one.
+ *
+ * With an own vocabulary file ([OwnVocabulary]) for an engine that supports it
+ * ([SttEngineDescriptor.ownVocabulary]), and only when the file has lines, it decodes by beam search with
+ * those hotwords, given as model pieces (sherpa patch 0021); otherwise greedily, as without one.
  */
 internal class OfflineLoadPlan private constructor(
     val config: OfflineRecognizerConfig,
@@ -432,16 +436,27 @@ internal class OfflineLoadPlan private constructor(
     val trailingQuietKeep: Int?,
 ) {
     companion object {
-        fun of(descriptor: SttEngineDescriptor, modelDir: File, language: String, numThreads: Int, tuning: OrtTuning): OfflineLoadPlan {
+        fun of(
+            descriptor: SttEngineDescriptor,
+            modelDir: File,
+            language: String,
+            numThreads: Int,
+            tuning: OrtTuning,
+            ownVocabulary: File? = null,
+        ): OfflineLoadPlan {
             val files = modelFilePaths(descriptor, modelDir)
             val encoder = languageEncoder(descriptor, language)?.let { File(modelDir, it.name) }
             fun path(role: FileRole) = checkNotNull(if (role == FileRole.ENCODER && encoder != null) encoder else files[role]) {
                 "${descriptor.id} has no ${role.name.lowercase()} file"
             }.absolutePath
 
+            val hotwords = ownVocabulary?.takeIf {
+                descriptor.ownVocabulary && descriptor.family == EngineFamily.NEMO_TRANSDUCER && it.isFile && it.length() > 0
+            }
             val model = offlineModelConfig(descriptor, ::path, language).apply {
                 this.numThreads = numThreads
                 provider = tuning.sherpaProvider()
+                if (hotwords != null) modelingUnit = "pieces"
             }
             val config = OfflineRecognizerConfig(
                 // NeMo and Qwen models override the feature size from their metadata.
@@ -449,6 +464,11 @@ internal class OfflineLoadPlan private constructor(
                 modelConfig = model,
                 decodingMethod = "greedy_search",
             )
+            if (hotwords != null) {
+                config.decodingMethod = "modified_beam_search"
+                config.hotwordsFile = hotwords.absolutePath
+                config.hotwordsScore = OwnVocabulary.HOTWORDS_SCORE
+            }
             val tailPadding = when (descriptor.family) {
                 EngineFamily.NEMO_TRANSDUCER, EngineFamily.NEMO_CTC -> NEMO_TAIL_PADDING_SAMPLES
                 else -> 0
@@ -525,6 +545,7 @@ internal class SherpaOfflineTranscriber private constructor(
          * @param cohereVerbatim Cohere Transcribe 2 decodes verbatim (`SpeechPrefs.cohereVerbatimFor`, #209).
          * @param detectAmong with [language] "", the languages it detects among
          *   (`SpeechPrefs.detectAmongFor`, #247); empty for all it knows.
+         * @param ownVocabulary the own vocabulary's hotwords file ([OwnVocabularyLists.listFor]); null for none.
          */
         fun load(
             descriptor: SttEngineDescriptor,
@@ -535,8 +556,9 @@ internal class SherpaOfflineTranscriber private constructor(
             budgetLanguage: String = "",
             cohereVerbatim: Boolean = false,
             detectAmong: List<String> = emptyList(),
+            ownVocabulary: File? = null,
         ): SherpaOfflineTranscriber {
-            val plan = OfflineLoadPlan.of(descriptor, modelDir, language, numThreads, tuning)
+            val plan = OfflineLoadPlan.of(descriptor, modelDir, language, numThreads, tuning, ownVocabulary)
             // Pinned here, the recognizer's ORT thread pools inherit the cores (CpuAffinity).
             val cores = tuning.pinnedCores
             val recognizer = CpuAffinity.pinned(cores) { OfflineRecognizer(config = plan.config) }

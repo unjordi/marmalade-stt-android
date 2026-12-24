@@ -268,6 +268,10 @@ data class LanguageOptions(val codes: List<String>, val default: String, val set
  *   (what could be downloaded) leaves it out, and Settings → Recognition language
  *   doesn't count its languages. Never recommended. Retiring doesn't change who may
  *   run it: a retired developer engine still needs Developer engines on.
+ * @property ownVocabulary Settings → Own vocabulary applies: its decodes can prefer the user's words
+ *   ([app.marmalade.stt.speech.OwnVocabulary], sherpa patch 0021's NeMo transducer beam search with hotwords
+ *   given as model pieces). Needs a BPE `tokens.txt` whose ids are in merge order, which
+ *   [app.marmalade.stt.speech.PieceTokenizer] splits words with exactly as the model's tokenizer does.
  */
 data class SttEngineDescriptor(
     override val id: String,
@@ -293,6 +297,7 @@ data class SttEngineDescriptor(
     val minTotalMemBytes: Long? = null,
     val trimsTrailingQuiet: Boolean = false,
     val retired: Boolean = false,
+    val ownVocabulary: Boolean = false,
 ) : ModelDownload {
 
     fun file(role: FileRole): ModelFile = files.first { it.role == role }
@@ -598,6 +603,7 @@ object SttEngineCatalog {
                 licenseId = "CC-BY-4.0",
                 licenseKey = "parakeet-ultra",
                 unkIsFinalSigma = true,
+                ownVocabulary = true,
                 files = listOf(
                     asset(FileRole.ENCODER, base, PARAKEET_ULTRA, "encoder.int8.onnx", "7ef3ca4ffb49d60d4faa757b2930c8cec9927e73c24f6155d5b23a00229a7ed6", 652_282_526L),
                     asset(FileRole.DECODER, base, PARAKEET_ULTRA, "decoder.int8.onnx", "1fab98fe6c12aded87d2da66272cc9e148d0a0044ce3850a12fe56302ec4a922", 11_845_274L),

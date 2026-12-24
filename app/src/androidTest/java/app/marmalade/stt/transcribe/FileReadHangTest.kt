@@ -148,7 +148,7 @@ class FileReadHangTest {
         val settings = SpeechSettings(PreferenceDataStoreFactory.create(scope = scope) { File(dir, "s.preferences_pb") })
         val installer = ModelInstaller(ModelFilesDir { dir }, UrlHttpFetcher(), EngineRelease {})
         return SpeechEngineManager(context, installer, settings, SmartTurnModel(context), hardware).also {
-            it.createEngine = { installed, _, _, _, _, _, _ ->
+            it.createEngine = { installed, _, _, _, _, _, _, _ ->
                 SherpaSttEngine(
                     descriptor = installed.descriptor,
                     loadModel = { NoModel() },

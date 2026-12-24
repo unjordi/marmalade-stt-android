@@ -1,0 +1,119 @@
+From: Marmalade STT <noreply@localhost>
+Subject: [PATCH] NeMo beam search takes pre-split hotwords and keeps the
+ Latin-script rule
+
+Not upstream; ours, on top of 0001-0020. Two changes so that the NeMo
+transducer can prefer a user's own words (modified_beam_search with a
+hotwords file):
+
+- EncodeHotwords accepts modeling_unit "pieces": every word of a line is
+  already one of the model's tokens, and is looked up as it is. With "bpe"
+  sherpa splits the words itself with simple-sentencepiece, which picks the
+  split with the best sum of scores; parakeet-tdt-0.6b-v3 is a BPE model, and
+  that split differs from the model's own for about one word in three (6851 of
+  the 20000 most frequent Spanish words, measured), so the hotword never
+  matches what the model writes. The app splits the words itself, by merge
+  order, from tokens.txt.
+- The modified beam search NeMo decoder gets 0020's list of Greek and
+  Cyrillic tokens and never chooses them, like the greedy decoder.
+---
+--- a/sherpa-onnx/csrc/utils.cc
++++ b/sherpa-onnx/csrc/utils.cc
+@@ -143,7 +143,11 @@
+     oss.clear();
+     oss.str("");
+     while (piss >> word) {
+-      if (modeling_unit == "cjkchar") {
++      if (modeling_unit == "pieces") {
++        // Marmalade: the caller already split the phrase into the model's
++        // tokens, one per word.
++        oss << " " << word;
++      } else if (modeling_unit == "cjkchar") {
+         for (const auto &w : SplitUtf8(word)) {
+           oss << " " << w;
+         }
+--- a/sherpa-onnx/csrc/offline-recognizer-transducer-nemo-impl.h
++++ b/sherpa-onnx/csrc/offline-recognizer-transducer-nemo-impl.h
+@@ -37,8 +37,8 @@
+ 
+ // Marmalade: ids of the tokens that contain a Cyrillic or Greek letter. The
+ // multilingual Parakeet picks its language per utterance and sometimes writes
+-// a Latin-script language in another alphabet; the greedy decoder never
+-// chooses these ids, so it falls back to its best Latin-script token.
++// a Latin-script language in another alphabet; the decoders never choose
++// these ids, so they fall back to their best Latin-script token.
+ inline std::vector<int32_t> NonLatinScriptTokens(const SymbolTable &sym) {
+   std::vector<int32_t> ans;
+   int32_t n = sym.NumSymbols();
+@@ -92,7 +92,8 @@
+       decoder_ =
+           std::make_unique<OfflineTransducerModifiedBeamSearchNeMoDecoder>(
+               model_.get(), config_.max_active_paths, unk_id_,
+-              config_.blank_penalty, model_->IsTDT(), config_.hotwords_score);
++              config_.blank_penalty, model_->IsTDT(), config_.hotwords_score,
++              NonLatinScriptTokens(symbol_table_));
+     } else {
+       SHERPA_ONNX_LOGE("Unsupported decoding method: %s",
+                        config_.decoding_method.c_str());
+@@ -133,7 +134,8 @@
+       decoder_ =
+           std::make_unique<OfflineTransducerModifiedBeamSearchNeMoDecoder>(
+               model_.get(), config_.max_active_paths, unk_id_,
+-              config_.blank_penalty, model_->IsTDT(), config_.hotwords_score);
++              config_.blank_penalty, model_->IsTDT(), config_.hotwords_score,
++              NonLatinScriptTokens(symbol_table_));
+     } else {
+       SHERPA_ONNX_LOGE("Unsupported decoding method: %s",
+                        config_.decoding_method.c_str());
+--- a/sherpa-onnx/csrc/offline-transducer-modified-beam-search-nemo-decoder.cc
++++ b/sherpa-onnx/csrc/offline-transducer-modified-beam-search-nemo-decoder.cc
+@@ -255,6 +255,12 @@
+         // Apply blank penalty
+         if (blank_penalty_ > 0.0f) {
+           token_logits[blank_id] -= blank_penalty_;
++        }
++
++        // Marmalade: low enough to leave every top-k, finite so LogSoftmax
++        // stays finite.
++        for (int32_t id : banned_tokens_) {
++          if (id < token_vocab_size) token_logits[id] = -1e30f;
+         }
+ 
+         // Compute log softmax for tokens only
+--- a/sherpa-onnx/csrc/offline-transducer-modified-beam-search-nemo-decoder.h
++++ b/sherpa-onnx/csrc/offline-transducer-modified-beam-search-nemo-decoder.h
+@@ -5,6 +5,7 @@
+ #ifndef SHERPA_ONNX_CSRC_OFFLINE_TRANSDUCER_MODIFIED_BEAM_SEARCH_NEMO_DECODER_H_
+ #define SHERPA_ONNX_CSRC_OFFLINE_TRANSDUCER_MODIFIED_BEAM_SEARCH_NEMO_DECODER_H_
+ 
++#include <utility>
+ #include <vector>
+ 
+ #include "sherpa-onnx/csrc/offline-transducer-decoder.h"
+@@ -18,13 +19,14 @@
+   OfflineTransducerModifiedBeamSearchNeMoDecoder(
+       OfflineTransducerNeMoModel *model, int32_t max_active_paths,
+       int32_t unk_id, float blank_penalty, bool is_tdt,
+-      float hotwords_score = 0.0f)
++      float hotwords_score = 0.0f, std::vector<int32_t> banned_tokens = {})
+       : model_(model),
+         max_active_paths_(max_active_paths),
+         unk_id_(unk_id),
+         blank_penalty_(blank_penalty),
+         is_tdt_(is_tdt),
+-        hotwords_score_(hotwords_score) {}
++        hotwords_score_(hotwords_score),
++        banned_tokens_(std::move(banned_tokens)) {}
+ 
+   std::vector<OfflineTransducerDecoderResult> Decode(
+       Ort::Value encoder_out,
+@@ -40,6 +42,9 @@
+   float blank_penalty_;
+   bool is_tdt_;  // Token-and-Duration Transducer mode
+   float hotwords_score_;
++  // Token ids that are never chosen (Marmalade: tokens written in a script
++  // other than Latin).
++  std::vector<int32_t> banned_tokens_;
+ };
+ 
+ }  // namespace sherpa_onnx

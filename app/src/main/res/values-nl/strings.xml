@@ -120,6 +120,16 @@
     <string name="settings_speech">Spraak</string>
     <string name="settings_speech_keep_loaded">Engine klaar houden</string>
     <string name="settings_speech_keep_loaded_desc">Begint sneller met luisteren. Handig als je spraakinvoer vaak gebruikt, bijvoorbeeld voor toegankelijkheid. Gebruikt ongeveer 0,6 tot 3 GB geheugen zolang de app open is, afhankelijk van de engine.</string>
+    <string name="settings_own_vocabulary">Eigen woordenschat</string>
+    <string name="settings_own_vocabulary_desc">De engine geeft voorrang aan de woorden uit je persoonlijke woordenboek en uit een lijst die je importeert. Herkennen gaat iets langzamer.</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s ondersteunt dit niet.</string>
+    <string name="settings_own_vocabulary_dictionary_count">Uit je persoonlijke woordenboek: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">Uit je geïmporteerde lijst: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">Geen lijst geïmporteerd</string>
+    <string name="settings_own_vocabulary_import">Lijst importeren</string>
+    <string name="settings_own_vocabulary_remove">Lijst verwijderen</string>
+    <string name="settings_own_vocabulary_refresh">Vernieuwen</string>
+    <string name="settings_own_vocabulary_import_failed">Kan dat bestand niet lezen. Kies een tekstbestand met één woord of zin per regel.</string>
     <!-- Settings → End of speech -->
     <string name="settings_end">Einde van het spreken</string>
     <string name="settings_end_keyboard">Spraaktoetsenbord</string>

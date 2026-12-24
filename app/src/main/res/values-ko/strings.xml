@@ -117,6 +117,16 @@
     <string name="settings_speech">음성</string>
     <string name="settings_speech_keep_loaded">엔진 준비 상태 유지</string>
     <string name="settings_speech_keep_loaded_desc">더 빨리 듣기 시작합니다. 접근성 등의 이유로 음성 입력을 자주 사용한다면 켜 두는 것이 좋습니다. 앱이 열려 있는 동안 엔진에 따라 약 0.6~3GB의 메모리를 사용합니다.</string>
+    <string name="settings_own_vocabulary">나만의 어휘</string>
+    <string name="settings_own_vocabulary_desc">엔진이 개인 사전과 가져온 목록의 단어를 우선적으로 인식합니다. 인식 속도가 약간 느려집니다.</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s에서는 지원되지 않습니다.</string>
+    <string name="settings_own_vocabulary_dictionary_count">개인 사전에서: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">가져온 목록에서: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">가져온 목록 없음</string>
+    <string name="settings_own_vocabulary_import">목록 가져오기</string>
+    <string name="settings_own_vocabulary_remove">목록 삭제</string>
+    <string name="settings_own_vocabulary_refresh">새로고침</string>
+    <string name="settings_own_vocabulary_import_failed">파일을 읽을 수 없습니다. 한 줄에 단어나 구문이 하나씩 있는 텍스트 파일을 선택하세요.</string>
     <!-- Settings → End of speech -->
     <string name="settings_end">중지 방식</string>
     <string name="settings_end_keyboard">음성 키보드</string>

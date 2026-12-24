@@ -118,6 +118,16 @@
     <string name="settings_speech">الكلام</string>
     <string name="settings_speech_keep_loaded">إبقاء المحرّك جاهزًا</string>
     <string name="settings_speech_keep_loaded_desc">يبدأ الاستماع بشكل أسرع. يستحق التفعيل إذا كنت تستخدم الإدخال الصوتي كثيرًا، مثلاً لتسهيل الاستخدام. يستهلك نحو ٠٫٦ إلى ٣ غيغابايت من الذاكرة أثناء فتح التطبيق، حسب المحرّك.</string>
+    <string name="settings_own_vocabulary">مفرداتك الخاصة</string>
+    <string name="settings_own_vocabulary_desc">يفضّل المحرّك الكلمات الموجودة في قاموسك الشخصي وفي قائمة تستوردها. يصبح التعرّف أبطأ قليلاً.</string>
+    <string name="settings_own_vocabulary_unsupported">لا يدعم %1$s هذه الميزة.</string>
+    <string name="settings_own_vocabulary_dictionary_count">من قاموسك الشخصي: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">من القائمة المستوردة: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">لم يتم استيراد أي قائمة</string>
+    <string name="settings_own_vocabulary_import">استيراد قائمة</string>
+    <string name="settings_own_vocabulary_remove">إزالة القائمة</string>
+    <string name="settings_own_vocabulary_refresh">تحديث</string>
+    <string name="settings_own_vocabulary_import_failed">تعذّرت قراءة هذا الملف. اختر ملفًا نصيًا يحتوي على كلمة أو عبارة واحدة في كل سطر.</string>
     <!-- Settings → End of speech -->
     <string name="settings_end">نهاية الكلام</string>
     <string name="settings_end_keyboard">لوحة المفاتيح الصوتية</string>

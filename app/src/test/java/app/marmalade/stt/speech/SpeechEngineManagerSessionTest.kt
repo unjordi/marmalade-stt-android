@@ -134,6 +134,9 @@ class SpeechEngineManagerSessionTest {
     /** Every engine built: its id and whether Cohere decodes verbatim (#209). */
     private val builtVerbatim = CopyOnWriteArrayList<Pair<String, Boolean>>()
 
+    /** Every engine built: its id and whether it decodes with the own vocabulary. */
+    private val builtOwnVocabulary = CopyOnWriteArrayList<Pair<String, Boolean>>()
+
     /** Every engine built: its language hint and the languages it detects among (#247). */
     private val builtAmong = CopyOnWriteArrayList<Pair<String, List<String>>>()
 
@@ -154,10 +157,11 @@ class SpeechEngineManagerSessionTest {
         // Pause for other apps: Smart Turn would load ONNX Runtime.
         runBlocking { settings.setAppsEnd(EndOfDictation.PAUSE) }
         return SpeechEngineManager(context, installer, settings, SmartTurnModel(context), hardware).also {
-            it.createEngine = { installed, language, detectAmong, budgetLanguage, cohereVerbatim, _, _ ->
+            it.createEngine = { installed, language, detectAmong, budgetLanguage, cohereVerbatim, ownVocabulary, _, _ ->
                 val id = installed.descriptor.id
                 built += Triple(id, language, budgetLanguage)
                 builtVerbatim += id to cohereVerbatim
+                builtOwnVocabulary += id to ownVocabulary
                 builtAmong += language to detectAmong
                 SherpaSttEngine(
                     descriptor = installed.descriptor,
@@ -624,6 +628,41 @@ class SpeechEngineManagerSessionTest {
     }
 
     /**
+     * Own vocabulary: turning it on or off, or a change to its sources (Refresh, an import), reloads Parakeet Ultra
+     * with or without it; an engine without support is built without it and isn't reloaded for it.
+     */
+    @Test
+    fun `the own vocabulary switch and its sources reload Parakeet Ultra and no other engine`() = test {
+        val nano = SttEngineCatalog.byId(SttEngineCatalog.COHERE_2_NANO)!!
+        install(ultra)
+        install(nano)
+        val m = manager()
+        suspend fun listenOnce() {
+            val s = collect(m.listen(ListenRequest(ListenSurface.APPS, preemptible = true)))
+            s.awaitEvent(SttEvent.Ready)
+            s.job.cancel()
+            s.job.join()
+        }
+        for (engine in listOf(ultra, nano)) {
+            settings.setSelectedEngine(engine.id)
+            listenOnce()
+            settings.setOwnVocabulary(true)
+            listenOnce()
+            settings.ownVocabularyChanged()
+            listenOnce()
+            listenOnce() // nothing changed: the same engine
+            settings.setOwnVocabulary(false)
+            listenOnce()
+            settings.ownVocabularyChanged() // off: the sources don't matter
+            listenOnce()
+        }
+        assertEquals(
+            listOf(ultra.id to false, ultra.id to true, ultra.id to true, ultra.id to false, nano.id to false),
+            builtOwnVocabulary,
+        )
+    }
+
+    /**
      * #247: a language added to or taken off "Languages you speak" reloads the engine held to them; the list's
      * order doesn't.
      */
@@ -648,7 +687,7 @@ class SpeechEngineManagerSessionTest {
     fun `a failure outside the engine becomes one recognition error`() = test {
         install(ultra)
         val m = manager()
-        m.createEngine = { _, _, _, _, _, _, _ -> error("no engine today") }
+        m.createEngine = { _, _, _, _, _, _, _, _ -> error("no engine today") }
         val events = mutableListOf<SttEvent>()
         m.listen(ListenRequest(ListenSurface.APPS, preemptible = true)).collect { events += it }
         assertEquals(listOf(SttEvent.Error(SttErrorKind.RECOGNITION, "no engine today")), events)

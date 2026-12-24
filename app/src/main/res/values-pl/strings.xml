@@ -119,6 +119,16 @@
     <string name="settings_speech">Mowa</string>
     <string name="settings_speech_keep_loaded">Utrzymuj silnik w gotowości</string>
     <string name="settings_speech_keep_loaded_desc">Nasłuchiwanie zaczyna się szybciej. Warto włączyć, jeśli często korzystasz z wprowadzania głosowego, na przykład w ramach ułatwień dostępu. Gdy aplikacja jest otwarta, zajmuje około 0,6–3 GB pamięci, zależnie od silnika.</string>
+    <string name="settings_own_vocabulary">Własne słownictwo</string>
+    <string name="settings_own_vocabulary_desc">Silnik preferuje słowa ze słownika osobistego i z zaimportowanej listy. Rozpoznawanie jest nieco wolniejsze.</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s tego nie obsługuje.</string>
+    <string name="settings_own_vocabulary_dictionary_count">Ze słownika osobistego: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">Z zaimportowanej listy: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">Nie zaimportowano listy</string>
+    <string name="settings_own_vocabulary_import">Importuj listę</string>
+    <string name="settings_own_vocabulary_remove">Usuń listę</string>
+    <string name="settings_own_vocabulary_refresh">Odśwież</string>
+    <string name="settings_own_vocabulary_import_failed">Nie udało się odczytać pliku. Wybierz plik tekstowy z jednym słowem lub frazą w wierszu.</string>
     <!-- Ustawienia → Koniec wypowiedzi -->
     <string name="settings_end">Koniec wypowiedzi</string>
     <string name="settings_end_keyboard">Klawiatura głosowa</string>

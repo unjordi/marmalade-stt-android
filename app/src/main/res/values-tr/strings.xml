@@ -118,6 +118,16 @@
     <string name="settings_speech">Konuşma</string>
     <string name="settings_speech_keep_loaded">Motoru hazır tut</string>
     <string name="settings_speech_keep_loaded_desc">Dinlemeye daha hızlı başlar. Ses girişini sık kullanıyorsanız, örneğin erişilebilirlik için, açmaya değer. Uygulama açıkken motora bağlı olarak yaklaşık 0,6 ila 3 GB bellek kullanır.</string>
+    <string name="settings_own_vocabulary">Özel kelime dağarcığı</string>
+    <string name="settings_own_vocabulary_desc">Motor, kişisel sözlüğünüzdeki ve içe aktardığınız listedeki kelimeleri tercih eder. Tanıma biraz daha yavaştır.</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s bunu desteklemiyor.</string>
+    <string name="settings_own_vocabulary_dictionary_count">Kişisel sözlüğünüzden: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">İçe aktardığınız listeden: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">İçe aktarılmış liste yok</string>
+    <string name="settings_own_vocabulary_import">Listeyi içe aktar</string>
+    <string name="settings_own_vocabulary_remove">Listeyi kaldır</string>
+    <string name="settings_own_vocabulary_refresh">Yenile</string>
+    <string name="settings_own_vocabulary_import_failed">Dosya okunamadı. Her satırda bir kelime veya ifade bulunan bir metin dosyası seçin.</string>
     <!-- Settings → End of speech -->
     <string name="settings_end">Konuşmanın sonu</string>
     <string name="settings_end_keyboard">Sesli klavye</string>

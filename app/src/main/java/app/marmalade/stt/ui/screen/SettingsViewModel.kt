@@ -1,5 +1,6 @@
 package app.marmalade.stt.ui.screen
 
+import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -10,6 +11,8 @@ import app.marmalade.stt.data.TextProcSettings
 import app.marmalade.stt.data.UserLanguageStore
 import app.marmalade.stt.speech.EndOfDictation
 import app.marmalade.stt.speech.EndWords
+import app.marmalade.stt.speech.OwnVocabularyCounts
+import app.marmalade.stt.speech.OwnVocabularyLists
 import app.marmalade.stt.speech.Patience
 import app.marmalade.stt.speech.SpeechEngineManager
 import app.marmalade.stt.speech.SpeedCalibrator
@@ -40,6 +43,7 @@ import kotlinx.coroutines.withContext
  * apply as soon as [TextProcSettings.config] emits. "Re-measure phone speed"
  * runs in [SpeedCalibrator]'s own scope; the result lands in [SpeechSettings].
  * The Appearance section is [AppearanceSettings]; the app restyles as it emits.
+ * Own vocabulary's sources are [OwnVocabularyLists].
  */
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
@@ -49,6 +53,7 @@ class SettingsViewModel @Inject constructor(
     private val textProc: TextProcSettings,
     private val calibrator: SpeedCalibrator,
     private val userLanguages: UserLanguageStore,
+    private val ownVocabularyLists: OwnVocabularyLists,
 ) : ViewModel() {
 
     /** "Languages you speak" (#244), main first, as codes: the Speech section's row. Null until read. */
@@ -149,6 +154,51 @@ class SettingsViewModel @Inject constructor(
      * rebuilt at its next load.
      */
     fun setOrtTuning(id: String?) = save { settings.setOrtTuning(id) }
+
+    private val _ownVocabularyCounts = MutableStateFlow<OwnVocabularyCounts?>(null)
+
+    /** How many entries each own vocabulary source gives, as last read; null until read. */
+    val ownVocabularyCounts: StateFlow<OwnVocabularyCounts?> = _ownVocabularyCounts.asStateFlow()
+
+    private val _ownVocabularyImportFailed = MutableStateFlow(false)
+
+    /** An imported list couldn't be read; the screen shows a snackbar, then calls [ownVocabularyImportFailedShown]. */
+    val ownVocabularyImportFailed: StateFlow<Boolean> = _ownVocabularyImportFailed.asStateFlow()
+
+    init {
+        viewModelScope.launch { readOwnVocabularyCounts() }
+    }
+
+    private suspend fun readOwnVocabularyCounts() {
+        _ownVocabularyCounts.value = ownVocabularyLists.counts()
+    }
+
+    /** Settings → Own vocabulary; an engine that supports it reloads with it, or without it. */
+    fun setOwnVocabulary(on: Boolean) = save {
+        settings.setOwnVocabulary(on)
+        readOwnVocabularyCounts()
+    }
+
+    /** Replaces the imported list with the text file at [uri]. */
+    fun importOwnVocabularyList(uri: Uri) = save {
+        if (!ownVocabularyLists.import(uri)) _ownVocabularyImportFailed.value = true
+        readOwnVocabularyCounts()
+    }
+
+    fun removeOwnVocabularyList() = save {
+        ownVocabularyLists.removeImported()
+        readOwnVocabularyCounts()
+    }
+
+    /** Reads the sources again: the personal dictionary may have changed. */
+    fun refreshOwnVocabulary() = save {
+        ownVocabularyLists.refresh()
+        readOwnVocabularyCounts()
+    }
+
+    fun ownVocabularyImportFailedShown() {
+        _ownVocabularyImportFailed.value = false
+    }
 
     /** True while the phone's speed is being measured (here or by the Engines tab). */
     val measuring: StateFlow<Boolean> = calibrator.running

@@ -110,7 +110,7 @@ class FileTranscriptionTest {
         }
         val settings = SpeechSettings(stores.open(File(tmp.root, "s.preferences_pb")))
         return SpeechEngineManager(context, installer, settings, SmartTurnModel(context), hardware).also {
-            it.createEngine = { installed, _, _, _, _, _, _ ->
+            it.createEngine = { installed, _, _, _, _, _, _, _ ->
                 SherpaSttEngine(
                     descriptor = installed.descriptor,
                     loadModel = { FakeTranscriber { "words" }.also { m -> models += m } },

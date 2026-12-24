@@ -119,6 +119,16 @@
     <string name="settings_speech">Речь</string>
     <string name="settings_speech_keep_loaded">Держать движок наготове</string>
     <string name="settings_speech_keep_loaded_desc">Прослушивание начинается быстрее. Стоит включить, если вы часто пользуетесь голосовым вводом, например для специальных возможностей. Пока приложение открыто, занимает около 0,6–3 ГБ памяти в зависимости от движка.</string>
+    <string name="settings_own_vocabulary">Свой словарь</string>
+    <string name="settings_own_vocabulary_desc">Движок отдаёт предпочтение словам из вашего личного словаря и из импортированного списка. Распознавание немного медленнее.</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s это не поддерживает.</string>
+    <string name="settings_own_vocabulary_dictionary_count">Из личного словаря: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">Из импортированного списка: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">Список не импортирован</string>
+    <string name="settings_own_vocabulary_import">Импортировать список</string>
+    <string name="settings_own_vocabulary_remove">Удалить список</string>
+    <string name="settings_own_vocabulary_refresh">Обновить</string>
+    <string name="settings_own_vocabulary_import_failed">Не удалось прочитать файл. Выберите текстовый файл, в котором одно слово или фраза в строке.</string>
     <!-- Настройки → Конец речи -->
     <string name="settings_end">Конец речи</string>
     <string name="settings_end_keyboard">Голосовая клавиатура</string>

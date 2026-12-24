@@ -117,6 +117,16 @@
     <string name="settings_speech">Voce</string>
     <string name="settings_speech_keep_loaded">Tieni pronto il motore</string>
     <string name="settings_speech_keep_loaded_desc">L\'ascolto parte più in fretta. Conviene attivarlo se usi spesso l\'input vocale, per esempio per l\'accessibilità. Usa da 0,6 a 3 GB di memoria circa mentre l\'app è aperta, a seconda del motore.</string>
+    <string name="settings_own_vocabulary">Vocabolario personale</string>
+    <string name="settings_own_vocabulary_desc">Il motore preferisce le parole del tuo dizionario personale e di un elenco che importi. Il riconoscimento è un po\' più lento.</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s non lo supporta.</string>
+    <string name="settings_own_vocabulary_dictionary_count">Dal tuo dizionario personale: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">Dal tuo elenco importato: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">Nessun elenco importato</string>
+    <string name="settings_own_vocabulary_import">Importa elenco</string>
+    <string name="settings_own_vocabulary_remove">Rimuovi elenco</string>
+    <string name="settings_own_vocabulary_refresh">Aggiorna</string>
+    <string name="settings_own_vocabulary_import_failed">Impossibile leggere il file. Scegli un file di testo con una parola o frase per riga.</string>
     <!-- Settings → End of speech -->
     <string name="settings_end">Fine del parlato</string>
     <string name="settings_end_keyboard">Tastiera vocale</string>

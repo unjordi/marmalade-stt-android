@@ -131,7 +131,7 @@ class VoiceInputServiceConfigChangeTest {
         }
         val installer = ModelInstaller(ModelFilesDir { files }, FakeFetcher(), EngineRelease {})
         return SpeechEngineManager(app, installer, settings, SmartTurnModel(app), hardware).also {
-            it.createEngine = { installed, _, _, _, _, _, _ ->
+            it.createEngine = { installed, _, _, _, _, _, _, _ ->
                 SherpaSttEngine(
                     descriptor = installed.descriptor,
                     loadModel = { FakeTranscriber { heard.orEmpty() } },
