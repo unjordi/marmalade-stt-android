@@ -118,6 +118,16 @@
     <string name="settings_speech">स्पीच</string>
     <string name="settings_speech_keep_loaded">इंजन तैयार रखें</string>
     <string name="settings_speech_keep_loaded_desc">सुनना जल्दी शुरू होता है। अगर आप वॉइस इनपुट अक्सर इस्तेमाल करते हैं, जैसे सुलभता के लिए, तो इसे चालू करना फ़ायदेमंद है। ऐप खुला रहने तक, इंजन के हिसाब से, लगभग 0.6 से 3 GB मेमोरी इस्तेमाल होती है।</string>
+    <string name="settings_own_vocabulary">अपनी शब्दावली</string>
+    <string name="settings_own_vocabulary_desc">इंजन आपकी निजी डिक्शनरी और आपकी इंपोर्ट की गई सूची के शब्दों को प्राथमिकता देता है। पहचान थोड़ी धीमी होती है।</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s इसे सपोर्ट नहीं करता।</string>
+    <string name="settings_own_vocabulary_dictionary_count">आपकी निजी डिक्शनरी से: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">आपकी इंपोर्ट की गई सूची से: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">कोई सूची इंपोर्ट नहीं की गई</string>
+    <string name="settings_own_vocabulary_import">सूची इंपोर्ट करें</string>
+    <string name="settings_own_vocabulary_remove">सूची हटाएं</string>
+    <string name="settings_own_vocabulary_refresh">रीफ़्रेश करें</string>
+    <string name="settings_own_vocabulary_import_failed">वह फ़ाइल पढ़ी नहीं जा सकी। हर पंक्ति में एक शब्द या वाक्यांश वाली टेक्स्ट फ़ाइल चुनें।</string>
     <!-- Settings → End of speech -->
     <string name="settings_end">बोलने का अंत</string>
     <string name="settings_end_keyboard">वॉइस कीबोर्ड</string>

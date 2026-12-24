@@ -117,6 +117,16 @@
     <string name="settings_speech">Parole</string>
     <string name="settings_speech_keep_loaded">Garder le moteur prêt</string>
     <string name="settings_speech_keep_loaded_desc">L\'écoute démarre plus vite. Utile si vous utilisez souvent la saisie vocale, par exemple pour l\'accessibilité. Utilise environ 0,6 à 3 Go de mémoire tant que l\'application est ouverte, selon le moteur.</string>
+    <string name="settings_own_vocabulary">Vocabulaire personnel</string>
+    <string name="settings_own_vocabulary_desc">Le moteur privilégie les mots de votre dictionnaire personnel et d\'une liste que vous importez. La reconnaissance est un peu plus lente.</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s ne le prend pas en charge.</string>
+    <string name="settings_own_vocabulary_dictionary_count">De votre dictionnaire personnel : %1$d</string>
+    <string name="settings_own_vocabulary_list_count">De votre liste importée : %1$d</string>
+    <string name="settings_own_vocabulary_no_list">Aucune liste importée</string>
+    <string name="settings_own_vocabulary_import">Importer une liste</string>
+    <string name="settings_own_vocabulary_remove">Supprimer la liste</string>
+    <string name="settings_own_vocabulary_refresh">Actualiser</string>
+    <string name="settings_own_vocabulary_import_failed">Impossible de lire ce fichier. Choisissez un fichier texte avec un mot ou une expression par ligne.</string>
     <!-- Réglages → Fin de la dictée -->
     <string name="settings_end">Fin de la dictée</string>
     <string name="settings_end_keyboard">Clavier vocal</string>

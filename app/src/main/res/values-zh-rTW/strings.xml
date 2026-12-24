@@ -117,6 +117,16 @@
     <string name="settings_speech">語音</string>
     <string name="settings_speech_keep_loaded">讓引擎保持就緒</string>
     <string name="settings_speech_keep_loaded_desc">能更快開始聆聽。如果你經常使用語音輸入（例如基於無障礙需求），建議開啟。應用程式開啟期間會使用約 0.6 到 3 GB 的記憶體，實際用量視引擎而定。</string>
+    <string name="settings_own_vocabulary">自訂詞彙</string>
+    <string name="settings_own_vocabulary_desc">引擎會優先辨識你的個人字典和匯入清單中的字詞。辨識速度會稍慢一些。</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s 不支援此功能。</string>
+    <string name="settings_own_vocabulary_dictionary_count">來自個人字典：%1$d</string>
+    <string name="settings_own_vocabulary_list_count">來自匯入的清單：%1$d</string>
+    <string name="settings_own_vocabulary_no_list">未匯入清單</string>
+    <string name="settings_own_vocabulary_import">匯入清單</string>
+    <string name="settings_own_vocabulary_remove">移除清單</string>
+    <string name="settings_own_vocabulary_refresh">重新整理</string>
+    <string name="settings_own_vocabulary_import_failed">無法讀取該檔案。請選擇每行一個字詞或片語的文字檔。</string>
     <!-- Settings → End of speech -->
     <string name="settings_end">停止方式</string>
     <string name="settings_end_keyboard">語音鍵盤</string>

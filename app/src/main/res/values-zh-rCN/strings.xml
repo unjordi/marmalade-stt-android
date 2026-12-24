@@ -117,6 +117,16 @@
     <string name="settings_speech">语音</string>
     <string name="settings_speech_keep_loaded">保持引擎就绪</string>
     <string name="settings_speech_keep_loaded_desc">开始聆听更快。如果你经常使用语音输入（例如出于无障碍需要），值得开启。应用打开期间会占用约 0.6 到 3 GB 内存，具体取决于引擎。</string>
+    <string name="settings_own_vocabulary">自定义词汇</string>
+    <string name="settings_own_vocabulary_desc">引擎会优先识别你的个人词典和导入列表中的词语。识别速度会稍慢一些。</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s 不支持此功能。</string>
+    <string name="settings_own_vocabulary_dictionary_count">来自个人词典：%1$d</string>
+    <string name="settings_own_vocabulary_list_count">来自导入的列表：%1$d</string>
+    <string name="settings_own_vocabulary_no_list">未导入列表</string>
+    <string name="settings_own_vocabulary_import">导入列表</string>
+    <string name="settings_own_vocabulary_remove">移除列表</string>
+    <string name="settings_own_vocabulary_refresh">刷新</string>
+    <string name="settings_own_vocabulary_import_failed">无法读取该文件。请选择每行一个词语或短语的文本文件。</string>
     <!-- Settings → End of speech -->
     <string name="settings_end">停止方式</string>
     <string name="settings_end_keyboard">语音键盘</string>

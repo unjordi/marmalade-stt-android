@@ -66,6 +66,12 @@ import java.util.Locale
 //     │     "Keep engine ready" switch (keepModelLoaded, off by default since
 //     │       #42): saved on toggle
 //     │       → SpeechSettings.set*() → DataStore; the next listen() reads it
+//     │     "Own vocabulary" (OwnVocabularySection.kt): switch, only for engines
+//     │       that support it (SttEngineDescriptor.ownVocabulary), off by default
+//     │       → vm.setOwnVocabulary → SpeechSettings → SpeechEngineManager reloads
+//     │       the engine; while on: counts per source ◄── vm.ownVocabularyCounts,
+//     │       Import list (system picker) / Remove list / Refresh
+//     │       → OwnVocabularyLists → SpeechSettings.ownVocabularyChanged → reload
 //     │     save failure → snackbar
 //     │
 //     ├── End of speech section (EndOfSpeechSection.kt, #43) ◄── the same prefs
@@ -141,6 +147,8 @@ fun SettingsScreen(
     val saveFailed by viewModel.saveFailed.collectAsStateWithLifecycle()
     val measuring by viewModel.measuring.collectAsStateWithLifecycle()
     val speedMessage by viewModel.speedMessage.collectAsStateWithLifecycle()
+    val ownVocabularyCounts by viewModel.ownVocabularyCounts.collectAsStateWithLifecycle()
+    val ownVocabularyImportFailed by viewModel.ownVocabularyImportFailed.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
     val saveFailedText = stringResource(R.string.settings_save_failed)
@@ -148,6 +156,13 @@ fun SettingsScreen(
         if (saveFailed) {
             snackbarHostState.showSnackbar(saveFailedText)
             viewModel.saveFailedShown()
+        }
+    }
+    val importFailedText = stringResource(R.string.settings_own_vocabulary_import_failed)
+    LaunchedEffect(ownVocabularyImportFailed) {
+        if (ownVocabularyImportFailed) {
+            snackbarHostState.showSnackbar(importFailedText)
+            viewModel.ownVocabularyImportFailedShown()
         }
     }
     val speedMessageText = speedMessage?.resolve()
@@ -193,6 +208,14 @@ fun SettingsScreen(
                     onKeepModelLoadedChange = viewModel::setKeepModelLoaded,
                     languages = languages,
                     onOpenLanguages = onOpenLanguages,
+                )
+                OwnVocabularyRows(
+                    prefs = prefs,
+                    counts = ownVocabularyCounts,
+                    onOwnVocabularyChange = viewModel::setOwnVocabulary,
+                    onImport = viewModel::importOwnVocabularyList,
+                    onRemoveList = viewModel::removeOwnVocabularyList,
+                    onRefresh = viewModel::refreshOwnVocabulary,
                 )
                 HorizontalDivider(modifier = Modifier.padding(top = 8.dp), color = line)
                 EndOfSpeechSection(

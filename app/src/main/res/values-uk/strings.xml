@@ -119,6 +119,16 @@
     <string name="settings_speech">Мовлення</string>
     <string name="settings_speech_keep_loaded">Тримати рушій напоготові</string>
     <string name="settings_speech_keep_loaded_desc">Слухання починається швидше. Варто ввімкнути, якщо ви часто користуєтеся голосовим вводом, наприклад для спеціальних можливостей. Поки додаток відкритий, займає приблизно 0,6–3 ГБ пам’яті залежно від рушія.</string>
+    <string name="settings_own_vocabulary">Власний словник</string>
+    <string name="settings_own_vocabulary_desc">Рушій надає перевагу словам з вашого особистого словника та з імпортованого списку. Розпізнавання трохи повільніше.</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s це не підтримує.</string>
+    <string name="settings_own_vocabulary_dictionary_count">З особистого словника: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">З імпортованого списку: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">Список не імпортовано</string>
+    <string name="settings_own_vocabulary_import">Імпортувати список</string>
+    <string name="settings_own_vocabulary_remove">Видалити список</string>
+    <string name="settings_own_vocabulary_refresh">Оновити</string>
+    <string name="settings_own_vocabulary_import_failed">Не вдалося прочитати файл. Виберіть текстовий файл, де в кожному рядку одне слово або фраза.</string>
     <!-- Налаштування → Кінець мовлення -->
     <string name="settings_end">Кінець мовлення</string>
     <string name="settings_end_keyboard">Голосова клавіатура</string>

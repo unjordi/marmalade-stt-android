@@ -118,6 +118,16 @@
     <string name="settings_speech">Ucapan</string>
     <string name="settings_speech_keep_loaded">Biarkan mesin tetap siap</string>
     <string name="settings_speech_keep_loaded_desc">Mulai mendengarkan lebih cepat. Layak diaktifkan jika Anda sering menggunakan input suara, misalnya untuk aksesibilitas. Menggunakan sekitar 0,6 hingga 3 GB memori selama aplikasi terbuka, tergantung mesinnya.</string>
+    <string name="settings_own_vocabulary">Kosakata sendiri</string>
+    <string name="settings_own_vocabulary_desc">Mesin lebih memilih kata-kata dari kamus pribadi Anda dan dari daftar yang Anda impor. Pengenalan sedikit lebih lambat.</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s tidak mendukungnya.</string>
+    <string name="settings_own_vocabulary_dictionary_count">Dari kamus pribadi Anda: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">Dari daftar yang Anda impor: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">Belum ada daftar yang diimpor</string>
+    <string name="settings_own_vocabulary_import">Impor daftar</string>
+    <string name="settings_own_vocabulary_remove">Hapus daftar</string>
+    <string name="settings_own_vocabulary_refresh">Muat ulang</string>
+    <string name="settings_own_vocabulary_import_failed">Tidak dapat membaca file tersebut. Pilih file teks dengan satu kata atau frasa per baris.</string>
     <!-- Settings → End of speech -->
     <string name="settings_end">Akhir ucapan</string>
     <string name="settings_end_keyboard">Keyboard suara</string>

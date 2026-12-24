@@ -120,6 +120,16 @@
     <string name="settings_speech">Řeč</string>
     <string name="settings_speech_keep_loaded">Udržovat modul připravený</string>
     <string name="settings_speech_keep_loaded_desc">Poslech začne rychleji. Vyplatí se zapnout, pokud hlasové zadávání používáte často, například kvůli přístupnosti. Když je aplikace otevřená, zabírá podle modulu asi 0,6 až 3 GB paměti.</string>
+    <string name="settings_own_vocabulary">Vlastní slovník</string>
+    <string name="settings_own_vocabulary_desc">Modul upřednostní slova z vašeho osobního slovníku a ze seznamu, který importujete. Rozpoznávání je o něco pomalejší.</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s to nepodporuje.</string>
+    <string name="settings_own_vocabulary_dictionary_count">Z osobního slovníku: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">Z importovaného seznamu: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">Není importován žádný seznam</string>
+    <string name="settings_own_vocabulary_import">Importovat seznam</string>
+    <string name="settings_own_vocabulary_remove">Odstranit seznam</string>
+    <string name="settings_own_vocabulary_refresh">Obnovit</string>
+    <string name="settings_own_vocabulary_import_failed">Soubor se nepodařilo přečíst. Vyberte textový soubor s jedním slovem nebo frází na řádek.</string>
     <!-- Settings → End of speech -->
     <string name="settings_end">Konec promluvy</string>
     <string name="settings_end_keyboard">Hlasová klávesnice</string>

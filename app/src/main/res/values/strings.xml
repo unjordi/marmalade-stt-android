@@ -137,6 +137,16 @@
     <string name="settings_speech">Speech</string>
     <string name="settings_speech_keep_loaded">Keep engine ready</string>
     <string name="settings_speech_keep_loaded_desc">Starts listening faster. Worth turning on if you use voice input often, for example for accessibility. Uses about 0.6 to 3 GB of memory while the app is open, depending on the engine.</string>
+    <string name="settings_own_vocabulary">Own vocabulary</string>
+    <string name="settings_own_vocabulary_desc">The engine prefers the words in your personal dictionary and in a list you import. Recognition is a little slower.</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s doesn\'t support it.</string>
+    <string name="settings_own_vocabulary_dictionary_count">From your personal dictionary: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">From your imported list: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">No list imported</string>
+    <string name="settings_own_vocabulary_import">Import list</string>
+    <string name="settings_own_vocabulary_remove">Remove list</string>
+    <string name="settings_own_vocabulary_refresh">Refresh</string>
+    <string name="settings_own_vocabulary_import_failed">Couldn\'t read that file. Choose a text file with one word or phrase per line.</string>
     <!-- Settings → End of speech (#43) -->
     <string name="settings_end">End of speech</string>
     <string name="settings_end_keyboard">Voice keyboard</string>

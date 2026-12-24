@@ -117,6 +117,16 @@
     <string name="settings_speech">音声</string>
     <string name="settings_speech_keep_loaded">エンジンを保持する</string>
     <string name="settings_speech_keep_loaded_desc">聞き取りをすばやく開始できます。アクセシビリティのためなど、音声入力をよく使う場合はオンにすることをおすすめします。アプリを開いている間、エンジンに応じて約 0.6〜3 GB のメモリを使用します。</string>
+    <string name="settings_own_vocabulary">独自の語彙</string>
+    <string name="settings_own_vocabulary_desc">個人辞書とインポートしたリストの単語をエンジンが優先して認識します。認識は少し遅くなります。</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s はこの機能に対応していません。</string>
+    <string name="settings_own_vocabulary_dictionary_count">個人辞書から: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">インポートしたリストから: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">リストはインポートされていません</string>
+    <string name="settings_own_vocabulary_import">リストをインポート</string>
+    <string name="settings_own_vocabulary_remove">リストを削除</string>
+    <string name="settings_own_vocabulary_refresh">更新</string>
+    <string name="settings_own_vocabulary_import_failed">このファイルを読み込めませんでした。1 行に 1 つの単語またはフレーズを書いたテキスト ファイルを選んでください。</string>
     <!-- 設定 → 話し終わりの判定 -->
     <string name="settings_end">話し終わりの判定</string>
     <string name="settings_end_keyboard">音声キーボード</string>

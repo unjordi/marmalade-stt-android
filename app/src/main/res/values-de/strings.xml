@@ -119,6 +119,16 @@
     <string name="settings_speech">Spracherkennung</string>
     <string name="settings_speech_keep_loaded">Engine bereithalten</string>
     <string name="settings_speech_keep_loaded_desc">Startet das Zuhören schneller. Lohnt sich, wenn du die Spracheingabe oft nutzt, zum Beispiel als Bedienungshilfe. Belegt je nach Engine etwa 0,6 bis 3 GB Arbeitsspeicher, solange die App geöffnet ist.</string>
+    <string name="settings_own_vocabulary">Eigener Wortschatz</string>
+    <string name="settings_own_vocabulary_desc">Die Engine bevorzugt die Wörter aus deinem persönlichen Wörterbuch und aus einer importierten Liste. Die Erkennung ist etwas langsamer.</string>
+    <string name="settings_own_vocabulary_unsupported">%1$s unterstützt das nicht.</string>
+    <string name="settings_own_vocabulary_dictionary_count">Aus deinem persönlichen Wörterbuch: %1$d</string>
+    <string name="settings_own_vocabulary_list_count">Aus deiner importierten Liste: %1$d</string>
+    <string name="settings_own_vocabulary_no_list">Keine Liste importiert</string>
+    <string name="settings_own_vocabulary_import">Liste importieren</string>
+    <string name="settings_own_vocabulary_remove">Liste entfernen</string>
+    <string name="settings_own_vocabulary_refresh">Aktualisieren</string>
+    <string name="settings_own_vocabulary_import_failed">Die Datei konnte nicht gelesen werden. Wähle eine Textdatei mit einem Wort oder einer Wortgruppe pro Zeile.</string>
     <!-- Einstellungen → Ende des Sprechens -->
     <string name="settings_end">Ende des Sprechens</string>
     <string name="settings_end_keyboard">Sprachtastatur</string>
