@@ -118,6 +118,7 @@ class VoiceImePanelLabelsTest {
                         onOpenApp = {},
                         onDelete = { calls += "delete" },
                         onHeadset = { calls += "headset" },
+                        onEnter = { calls += "enter" },
                     )
                 }
             }
@@ -134,17 +135,17 @@ class VoiceImePanelLabelsTest {
 
     @OptIn(ExperimentalComposeUiApi::class)
     @Test
-    fun `Tab goes along the key row left to right, the mic second`() {
+    fun `Tab goes along the key row left to right, the mic third`() {
         setPanel()
         rule.runOnIdle { inputModeManager!!.requestInputMode(InputMode.Keyboard) }
-        val order = (1..4).map {
+        val order = (1..5).map {
             rule.runOnIdle { focusManager!!.moveFocus(FocusDirection.Next) }
             val node = rule.onNode(isFocused()).fetchSemanticsNode()
             node.boundsInRoot.left to node.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()
         }
         val names = order.map { it.second }
-        assertEquals(string(R.string.ime_cancel), names[0])
-        assertEquals(listOf(string(R.string.ime_delete_word), string(R.string.ime_done)), names.drop(2))
+        assertEquals(listOf(string(R.string.ime_cancel), string(R.string.ime_enter)), names.take(2))
+        assertEquals(listOf(string(R.string.ime_delete_word), string(R.string.ime_done)), names.drop(3))
         assertTrue("left to right: $order", order.zipWithNext().all { (a, b) -> a.first < b.first })
     }
 
@@ -206,6 +207,49 @@ class VoiceImePanelLabelsTest {
     }
 
     private fun deleteKey() = rule.onNodeWithContentDescription(string(R.string.ime_delete_word))
+
+    private fun enterKey() = rule.onNodeWithContentDescription(string(R.string.ime_enter))
+
+    @Test
+    fun `enter is a labelled button, greyed while a partial shows`() {
+        setPanel()
+        enterKey().assert(hasRole(Role.Button)).performClick()
+        assertEquals(listOf("enter"), calls)
+        state = VoiceIme.configured(VoiceIme.started(VoiceImeState(), modelLoaded = true), EndOfDictation.TAP_STOP)
+            .copy(phase = VoiceImePhase.HEARING, partial = "hello there")
+        rule.waitForIdle()
+        enterKey().assertIsNotEnabled()
+    }
+
+    @Test
+    fun `delete and done have room between them`() {
+        setPanel()
+        val delete = deleteKey().getUnclippedBoundsInRoot()
+        val done = rule.onNodeWithContentDescription(string(R.string.ime_done)).getUnclippedBoundsInRoot()
+        // Their 40 dp buttons sit 4 dp inside 48 dp targets: touching targets leave 8 dp, the gap adds 16.
+        assertTrue("gap ${done.left - delete.right}", done.left - delete.right >= 23.5.dp)
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h700dp-port-xxhdpi")
+    fun `a 320 dp screen has no room for enter`() {
+        setPanel()
+        enterKey().assertDoesNotExist()
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h700dp-port-xxhdpi")
+    fun `on a 360 dp screen enter stays clear of the held mic, and gives way to the headset key`() {
+        state = VoiceIme.holding(VoiceIme.configured(VoiceIme.started(VoiceImeState(), modelLoaded = true), EndOfDictation.TAP_STOP))
+        setPanel()
+        val mic = rule.onNodeWithContentDescription(string(R.string.ime_pause)).getUnclippedBoundsInRoot()
+        val heldEdge = (mic.left + mic.right) / 2 - mic.width / 2 * 1.12f
+        val gap = heldEdge - (enterKey().getUnclippedBoundsInRoot().right + 4.dp)
+        assertTrue("gap $gap", gap >= 7.5.dp)
+        state = state.copy(headset = HeadsetKey.ON)
+        rule.waitForIdle()
+        enterKey().assertDoesNotExist()
+    }
 
     private val deletes get() = calls.count { it == "delete" }
 

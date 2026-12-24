@@ -58,6 +58,14 @@ object MarmaladeIcons {
         )
     }
 
+    /**
+     * Return (material `keyboard_return` filled) — the voice keyboard's Enter key. Mirrored in
+     * right-to-left layouts, as the key on a keyboard.
+     */
+    val Return: ImageVector by lazy {
+        filled24("M19 7v4H5.83l3.58-3.59L8 6l-6 6 6 6 1.41-1.41L5.83 13H21V7z", autoMirror = true)
+    }
+
     /** Copy (material `content_copy` filled) — the Dictate "Copy" button. */
     val Copy: ImageVector by lazy {
         filled24(

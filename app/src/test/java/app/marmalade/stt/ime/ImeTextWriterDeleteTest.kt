@@ -56,6 +56,37 @@ class ImeTextWriterDeleteTest {
     }
 
     @Test
+    fun `enter does the field's action where it has one, and nothing else`() {
+        val editor = FakeEditor("Hello there")
+        var asked = 0
+        writerFor(editor).enter { asked++; true }
+        assertEquals(1, asked)
+        assertEquals("Hello there", editor.text)
+        assertEquals(emptyList<String>(), editor.calls)
+    }
+
+    @Test
+    fun `enter in a field with no action is an Enter key press at the cursor`() {
+        val editor = FakeEditor("one two").apply { cursor = 3 }
+        writerFor(editor).enter { false }
+        assertEquals("one\n two", editor.text)
+        assertEquals(listOf("finishComposingText", "key(ENTER down)", "key(ENTER up)"), editor.calls)
+    }
+
+    @Test
+    fun `enter does nothing while a partial is composing`() {
+        val editor = FakeEditor("Hello")
+        val writer = writerFor(editor)
+        writer.showPartial("there", pipeline)
+        val shown = editor.text
+        var asked = 0
+        writer.enter { asked++; true }
+        writer.enter { asked++; false }
+        assertEquals(0, asked)
+        assertEquals(shown, editor.text)
+    }
+
+    @Test
     fun `delete leaves the text after the cursor alone`() {
         val editor = FakeEditor("one two three").apply { cursor = 7 }
         writerFor(editor).deleteWord()

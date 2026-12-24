@@ -195,6 +195,7 @@
     <string name="ime_cancel">Terug naar toetsenbord</string>
     <string name="ime_done">Klaar</string>
     <string name="ime_delete_word">Woord wissen</string>
+    <string name="ime_enter">Enter</string>
     <string name="ime_headset_mic">Headsetmicrofoon</string>
     <string name="ime_switched_to_phone_mic">Overgeschakeld naar de microfoon van de telefoon</string>
     <string name="ime_pause">Luisteren pauzeren</string>

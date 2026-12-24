@@ -223,6 +223,7 @@
     <string name="ime_cancel">Back to keyboard</string>
     <string name="ime_done">Done</string>
     <string name="ime_delete_word">Delete word</string>
+    <string name="ime_enter">Enter</string>
     <!-- The voice keyboard's Bluetooth key (#246): its TalkBack label, and the talk line's hint when a headset goes or fails mid-session -->
     <string name="ime_headset_mic">Headset mic</string>
     <string name="ime_switched_to_phone_mic">Switched to the phone mic</string>

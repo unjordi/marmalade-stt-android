@@ -723,13 +723,32 @@ class ImeTextWriter(
     private fun readBefore(ed: EditorConnection): String? =
         ed.getTextBeforeCursor(BEFORE_CURSOR_CHARS, 0)?.toString()?.also { answered = true }
 
-    /** A soft-keyboard Delete key press, as `InputMethodService.sendDownUpKeyEvents` sends it. */
-    private fun sendDeleteKey(ed: EditorConnection) {
+    /**
+     * The panel's Enter key, as the Enter of any keyboard: [performAction] does the field's own
+     * action (send, search, go, next) and answers whether there was one; where there is none,
+     * an Enter key press, which the editor handles itself (a line break in a multi-line field).
+     *
+     * Does nothing while a partial is composing, as [deleteWord]; the panel disables the key then.
+     */
+    fun enter(performAction: () -> Boolean) {
+        if (composing) return
+        val ed = editor() ?: return
+        forgetSelection()
+        if (performAction()) return
+        // Not ours, but the key press must not land inside another keyboard's composing region.
+        ed.finishComposingText()
+        sendKey(ed, KeyEvent.KEYCODE_ENTER)
+    }
+
+    private fun sendDeleteKey(ed: EditorConnection) = sendKey(ed, KeyEvent.KEYCODE_DEL)
+
+    /** A soft-keyboard key press, as `InputMethodService.sendDownUpKeyEvents` sends it. */
+    private fun sendKey(ed: EditorConnection, keyCode: Int) {
         val time = SystemClock.uptimeMillis()
         for (action in intArrayOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP)) {
             ed.sendKeyEvent(
                 KeyEvent(
-                    time, time, action, KeyEvent.KEYCODE_DEL, 0, 0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0,
+                    time, time, action, keyCode, 0, 0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0,
                     KeyEvent.FLAG_SOFT_KEYBOARD or KeyEvent.FLAG_KEEP_TOUCH_MODE,
                 ),
             )
