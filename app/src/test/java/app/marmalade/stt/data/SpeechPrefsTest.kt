@@ -384,6 +384,20 @@ class SpeechPrefsTest {
         assertFalse(off.cohereVerbatimFor(default, "en-US"))
     }
 
+    /** Own vocabulary: off by default; on, only Parakeet Ultra decodes with it, at the sources' revision. */
+    @Test
+    fun `only Parakeet Ultra decodes with the own vocabulary, and only with it on`() {
+        val ultra = SttEngineCatalog.byId(SttEngineCatalog.PARAKEET_ULTRA)!!
+        val nemo110m = SttEngineCatalog.byId(SttEngineCatalog.PARAKEET_110M)!!
+        assertNull(SpeechPrefs().ownVocabularyFor(ultra))
+        assertNull(SpeechPrefs(ownVocabularyRevision = 3).ownVocabularyFor(ultra))
+        val on = SpeechPrefs(ownVocabulary = true, ownVocabularyRevision = 3)
+        assertEquals(3L, on.ownVocabularyFor(ultra))
+        // Another NeMo transducer: its tokens.txt isn't known to split this way.
+        assertNull(on.ownVocabularyFor(nemo110m))
+        assertNull(on.ownVocabularyFor(turbo))
+    }
+
     // ---- End of speech (#43) ------------------------------------------------
 
     @Test

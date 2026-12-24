@@ -141,6 +141,10 @@ import kotlinx.coroutines.flow.map
  * @property removeFillers Settings → Text cleanup → Remove filler words, stored with the `:textproc`
  *   settings ([DataStoreTextProcSettings]); read here because it decides how Cohere Transcribe 2
  *   decodes ([cohereVerbatimFor], #209).
+ * @property ownVocabulary Settings → Own vocabulary: engines that support it
+ *   ([SttEngineDescriptor.ownVocabulary]) prefer the user's words ([ownVocabularyFor]). Off by default.
+ * @property ownVocabularyRevision counts changes to the own vocabulary's sources (an import, a removal,
+ *   Refresh), so a change reloads an engine that uses them ([ownVocabularyFor]).
  */
 data class SpeechPrefs(
     val minSilenceSeconds: Float = SessionOptions.DEFAULT_MIN_SILENCE_SECONDS,
@@ -169,6 +173,8 @@ data class SpeechPrefs(
     val ortTuningId: String? = null,
     val otherEnginesExpanded: Boolean = false,
     val removeFillers: Boolean = TextProcConfig().removeFillers,
+    val ownVocabulary: Boolean = false,
+    val ownVocabularyRevision: Long = 0L,
 ) {
     /**
      * Settings → Developer's ONNX Runtime tuning, [ortTuningId] while Developer
@@ -461,6 +467,14 @@ data class SpeechPrefs(
         engine.family == EngineFamily.COHERE_TRANSCRIBE && !removeFillers && cleanupLanguageFor(engine, systemLocale) == "en"
 
     /**
+     * The own vocabulary's revision when [engine] decodes with it ([ownVocabulary] on and the engine supports it,
+     * [SttEngineDescriptor.ownVocabulary]); null when it decodes without. Part of the engine choice, so turning it
+     * on or off, or a change to its sources, reloads such an engine and no other.
+     */
+    fun ownVocabularyFor(engine: SttEngineDescriptor): Long? =
+        ownVocabularyRevision.takeIf { ownVocabulary && engine.ownVocabulary }
+
+    /**
      * The language the text cleanup works in (#41, `TextProcConfig.language`):
      * its English-only rules (filler words, spoken commands and punctuation,
      * numbers as digits) run only when this is "en".
@@ -626,6 +640,8 @@ class SpeechSettings @Inject constructor(
             ortTuningId = p[ORT_TUNING]?.takeIf { id -> OrtTuning.PRESETS.any { it.id == id } },
             otherEnginesExpanded = p[OTHER_ENGINES_EXPANDED] ?: false,
             removeFillers = p[REMOVE_FILLERS] ?: TextProcConfig().removeFillers,
+            ownVocabulary = p[OWN_VOCABULARY] ?: false,
+            ownVocabularyRevision = p[OWN_VOCABULARY_REVISION] ?: 0L,
         )
 
     suspend fun current(): SpeechPrefs = prefs.first()
@@ -807,6 +823,15 @@ class SpeechSettings @Inject constructor(
         dataStore.edit { it[OTHER_ENGINES_EXPANDED] = expanded }
     }
 
+    suspend fun setOwnVocabulary(on: Boolean) {
+        dataStore.edit { it[OWN_VOCABULARY] = on }
+    }
+
+    /** The own vocabulary's sources changed ([SpeechPrefs.ownVocabularyRevision]): an engine using them reloads. */
+    suspend fun ownVocabularyChanged() {
+        dataStore.edit { it[OWN_VOCABULARY_REVISION] = (it[OWN_VOCABULARY_REVISION] ?: 0L) + 1 }
+    }
+
     /**
      * The voice keyboard's Bluetooth key (#246, GitHub #41): listen through a
      * connected headset's mic instead of the phone's. Off by default (the
@@ -883,6 +908,8 @@ class SpeechSettings @Inject constructor(
         val SELECTION_KEPT = booleanPreferencesKey("speech_engine_kept")
         val ORT_TUNING = stringPreferencesKey("ort_tuning")
         val OTHER_ENGINES_EXPANDED = booleanPreferencesKey("other_engines_expanded")
+        val OWN_VOCABULARY = booleanPreferencesKey("own_vocabulary")
+        val OWN_VOCABULARY_REVISION = longPreferencesKey("own_vocabulary_revision")
         val HEADSET_MIC = booleanPreferencesKey("keyboard_headset_mic")
         val DEVICE_PROBE_MS = longPreferencesKey("device_probe_ms")
         val DEVICE_PROBE_THREADS = intPreferencesKey("device_probe_threads")

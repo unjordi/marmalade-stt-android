@@ -102,7 +102,7 @@ class DictateFileRunScreenTest {
             override fun probeMs() = error("not measured here")
         }
         val engines = SpeechEngineManager(context, installer, settings, SmartTurnModel(context), hardware).also {
-            it.createEngine = { installed, _, _, _, _, _, _ ->
+            it.createEngine = { installed, _, _, _, _, _, _, _ ->
                 SherpaSttEngine(
                     descriptor = installed.descriptor,
                     loadModel = { FakeTranscriber { "words" } },

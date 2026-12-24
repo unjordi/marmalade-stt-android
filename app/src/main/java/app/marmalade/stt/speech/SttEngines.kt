@@ -3,6 +3,7 @@ package app.marmalade.stt.speech
 import android.content.res.AssetManager
 import app.marmalade.stt.install.EngineFamily
 import app.marmalade.stt.install.InstalledModel
+import java.io.File
 
 /**
  * Builds the runtime for an installed engine from its family (ARCHITECTURE.md
@@ -25,6 +26,8 @@ object SttEngines {
      *   (`SpeechPrefs.cohereVerbatimFor`, #209); other engines ignore it. Fixed for the engine's life.
      * @param detectAmong with [language] "", the languages it detects among (`SpeechPrefs.detectAmongFor`,
      *   #247); empty for all it knows. Fixed for the engine's life.
+     * @param ownVocabulary builds the own vocabulary's hotwords file when the model loads
+     *   ([OwnVocabularyLists.listFor]); null when the engine decodes without it (`SpeechPrefs.ownVocabularyFor`).
      * @param numThreads ONNX Runtime threads; only the speed benchmark (#23)
      *   passes anything but the device's [RecognizerThreads.count].
      * @param tuning ONNX Runtime execution provider, spinning and pinning
@@ -40,6 +43,7 @@ object SttEngines {
         budgetLanguage: String = "",
         cohereVerbatim: Boolean = false,
         detectAmong: List<String> = emptyList(),
+        ownVocabulary: (() -> File?)? = null,
     ): SttEngine {
         val d = installed.descriptor
         val createVad = { minSilence: Float -> SherpaSileroVad.create(assets, minSilence) }
@@ -56,7 +60,9 @@ object SttEngines {
             val pace = PartialPace() // #201: this engine's decode speed, across its sessions
             SherpaSttEngine(
                 descriptor = d,
-                loadModel = { loadOffline(installed, assets, language, numThreads, tuning, budgetLanguage, cohereVerbatim, detectAmong) },
+                loadModel = {
+                    loadOffline(installed, assets, language, numThreads, tuning, budgetLanguage, cohereVerbatim, detectAmong, ownVocabulary)
+                },
                 createVad = createVad,
                 openMic = openMic,
                 newSession = { model, vad, options, mic, earlyVad ->
@@ -100,7 +106,7 @@ object SttEngines {
                 EngineFamily.STREAMING_TRANSDUCER, EngineFamily.STREAMING_PARAFORMER ->
                     StreamingTakeTranscriber(SherpaStreamingRecognizer.load(d, installed.dir, language, numThreads, tuning), vad)
                 else -> OfflineTakeTranscriber(
-                    loadOffline(installed, assets, language, numThreads, tuning, budgetLanguage, cohereVerbatim, detectAmong),
+                    loadOffline(installed, assets, language, numThreads, tuning, budgetLanguage, cohereVerbatim, detectAmong, null),
                     vad,
                     UtteranceCap.maxDecodeSamples(d.family, language, budgetLanguage),
                 )
@@ -120,12 +126,15 @@ object SttEngines {
         budgetLanguage: String,
         cohereVerbatim: Boolean,
         detectAmong: List<String>,
+        ownVocabulary: (() -> File?)?,
     ): OfflineTranscriber {
         val d = installed.descriptor
         return if (d.family == EngineFamily.GRANITE_CTC) {
             GraniteOfflineTranscriber.load(d, installed.dir, graniteFormatter(assets), numThreads, tuning)
         } else {
-            SherpaOfflineTranscriber.load(d, installed.dir, language, numThreads, tuning, budgetLanguage, cohereVerbatim, detectAmong)
+            SherpaOfflineTranscriber.load(
+                d, installed.dir, language, numThreads, tuning, budgetLanguage, cohereVerbatim, detectAmong, ownVocabulary?.invoke(),
+            )
         }
     }
 

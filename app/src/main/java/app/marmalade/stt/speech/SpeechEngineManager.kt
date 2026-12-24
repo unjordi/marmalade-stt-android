@@ -63,12 +63,14 @@ class SpeechEngineManager @Inject constructor(
     private val settings: SpeechSettings,
     private val smartTurn: SmartTurnModel,
     private val hardware: PhoneHardware,
+    private val ownVocabularyLists: OwnVocabularyLists = OwnVocabularyLists(context, settings),
 ) {
     /**
      * Which engine runs, with which language hint, the languages it detects
      * among ([SpeechPrefs.detectAmongFor], #247), Whisper's budget language on
      * auto-detect ([SpeechPrefs.budgetLanguageFor], #127), Cohere Transcribe 2's
-     * verbatim mode ([SpeechPrefs.cohereVerbatimFor], #209) and Settings →
+     * verbatim mode ([SpeechPrefs.cohereVerbatimFor], #209), the own vocabulary's
+     * revision when it decodes with it ([SpeechPrefs.ownVocabularyFor]) and Settings →
      * Developer tuning (#31). The tuning it loads with also depends on the files
      * installed ([tuningFor]), which a change replaces only through the
      * installer, which releases the engine first.
@@ -79,6 +81,7 @@ class SpeechEngineManager @Inject constructor(
         val detectAmong: List<String>,
         val budgetLanguage: String,
         val cohereVerbatim: Boolean,
+        val ownVocabulary: Long?,
         val tuningOverride: OrtTuning?,
     )
 
@@ -89,7 +92,7 @@ class SpeechEngineManager @Inject constructor(
 
     private fun SpeechPrefs.choice() = Choice(
         activeEngine, languageFor(activeEngine), detectAmongFor(activeEngine), budgetLanguageFor(activeEngine),
-        cohereVerbatimFor(activeEngine), ortTuningOverride,
+        cohereVerbatimFor(activeEngine), ownVocabularyFor(activeEngine), ortTuningOverride,
     )
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -261,7 +264,8 @@ class SpeechEngineManager @Inject constructor(
         val threads = SpeedKnobs.threads ?: RecognizerThreads.count
         val tuning = SpeedKnobs.tuningId?.let { OrtTuning.parse(it) } ?: wantedTuning
         return createEngine(
-            installed, wanted.language, wanted.detectAmong, wanted.budgetLanguage, wanted.cohereVerbatim, threads, tuning,
+            installed, wanted.language, wanted.detectAmong, wanted.budgetLanguage, wanted.cohereVerbatim,
+            wanted.ownVocabulary != null, threads, tuning,
         ).also {
             engine = it
             engineChoice = wanted
@@ -272,12 +276,13 @@ class SpeechEngineManager @Inject constructor(
     internal var createEngine:
         (
             installed: InstalledModel, language: String, detectAmong: List<String>, budgetLanguage: String,
-            cohereVerbatim: Boolean, numThreads: Int, tuning: OrtTuning,
+            cohereVerbatim: Boolean, ownVocabulary: Boolean, numThreads: Int, tuning: OrtTuning,
         ) -> SttEngine =
-        { installed, language, detectAmong, budgetLanguage, cohereVerbatim, numThreads, tuning ->
+        { installed, language, detectAmong, budgetLanguage, cohereVerbatim, ownVocabulary, numThreads, tuning ->
             SttEngines.create(
                 installed, context.assets, language, numThreads = numThreads, tuning = tuning, budgetLanguage = budgetLanguage,
                 cohereVerbatim = cohereVerbatim, detectAmong = detectAmong,
+                ownVocabulary = if (ownVocabulary) ({ ownVocabularyLists.listFor(installed) }) else null,
             )
         }
 
