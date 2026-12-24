@@ -25,16 +25,34 @@ class ImeTextWriterDeleteTest {
     private fun writerFor(editor: FakeEditor?) = ImeTextWriter { editor }
 
     @Test
-    fun `delete removes the word before the cursor and the space before it`() {
+    fun `delete removes the word before the cursor and leaves one space`() {
         val editor = FakeEditor("Hello there world")
         val writer = writerFor(editor)
         writer.deleteWord()
-        assertEquals("Hello there", editor.text)
+        assertEquals("Hello there ", editor.text)
         // Any composing region another keyboard left is finished first: deleteSurroundingText skips a live one.
-        assertEquals(listOf("finishComposingText", "deleteSurroundingText(6)"), editor.calls)
+        assertEquals(listOf("finishComposingText", "deleteSurroundingText(5)"), editor.calls)
         writer.deleteWord()
+        assertEquals("Hello ", editor.text)
         writer.deleteWord()
         assertEquals("", editor.text)
+    }
+
+    @Test
+    fun `delete before a word that follows the cursor doesn't join the two around it`() {
+        val editor = FakeEditor("one two three").apply { cursor = 8 }
+        writerFor(editor).deleteWord()
+        assertEquals("one three", editor.text)
+    }
+
+    @Test
+    fun `what is dictated after a delete gets one space, not two`() {
+        val editor = FakeEditor("Hello world")
+        val writer = writerFor(editor)
+        writer.deleteWord()
+        assertEquals("Hello ", editor.text)
+        val edit = pipeline.process("there.", editor.text)
+        assertEquals("Hello there.", editor.text.dropLast(edit.deleteBefore) + edit.insert)
     }
 
     @Test
@@ -48,7 +66,7 @@ class ImeTextWriterDeleteTest {
     fun `delete finishes a composing region another keyboard left before deleting`() {
         val editor = FakeEditor("Hello there").apply { composing = 6 until 11 }
         writerFor(editor).deleteWord()
-        assertEquals("Hello", editor.text)
+        assertEquals("Hello ", editor.text)
         assertNull(editor.composing)
     }
 
@@ -83,7 +101,7 @@ class ImeTextWriterDeleteTest {
         assertEquals("Hello there", editor.text)
         writer.commitFinal("there", nearSilent = false, pipeline = pipeline)
         writer.deleteWord()
-        assertEquals("once the Final is in, it deletes again", "Hello", editor.text)
+        assertEquals("once the Final is in, it deletes again", "Hello ", editor.text)
     }
 
     @Test
@@ -115,13 +133,13 @@ class ImeTextWriterDeleteTest {
         val editor = FakeEditor("one two three")
         val writer = writerFor(editor)
         writer.deleteWord()
-        assertEquals("one two", editor.text)
+        assertEquals("one two ", editor.text)
         editor.calls.clear()
         editor.nullTextBefore = true
         writer.selectionChanged(7, 7, -1, -1)
         writer.deleteWord()
         assertEquals(emptyList<String>(), editor.calls)
-        assertEquals("one two", editor.text)
+        assertEquals("one two ", editor.text)
         // A new input session hasn't answered yet: the key again.
         writer.inputStarted(InputType.TYPE_CLASS_TEXT, 7, 7)
         writer.deleteWord()
@@ -156,11 +174,11 @@ class ImeTextWriterDeleteTest {
         }
         val email = FakeEditor("me at home")
         writerFor(email).apply { inputStarted(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, 10, 10) }.deleteWord()
-        assertEquals("not a password: a word", "me at", email.text)
+        assertEquals("not a password: a word", "me at ", email.text)
         // Ordinary fields use VISIBLE_PASSWORD to turn autocorrect off: words, as in any field.
         val noAutocorrect = FakeEditor("hunter2 secret")
         writerFor(noAutocorrect).apply { inputStarted(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD, 14, 14) }.deleteWord()
-        assertEquals("hunter2", noAutocorrect.text)
+        assertEquals("hunter2 ", noAutocorrect.text)
     }
 
     @Test
@@ -199,12 +217,12 @@ class ImeTextWriterDeleteTest {
         writer.selectionChanged(0, 7, -1, -1) // the previous field's, arriving late
         writer.inputStarted(InputType.TYPE_CLASS_TEXT, 13, 13)
         writer.deleteWord()
-        assertEquals("one two", early.text)
+        assertEquals("one two ", early.text)
         writer.inputFinished()
         writer.selectionChanged(0, 3, -1, -1)
         writer.deleteWord()
         assertFalse(early.calls.any { it.startsWith("setSelection") })
-        assertEquals("one", early.text)
+        assertEquals("one ", early.text)
     }
 
     @Test
@@ -225,7 +243,7 @@ class ImeTextWriterDeleteTest {
         val editor = FakeEditor("typed words")
         val writer = writerFor(editor)
         writer.deleteWord()
-        assertEquals("typed", editor.text)
+        assertEquals("typed ", editor.text)
         val kept = ImeTextWriter::class.java.getDeclaredField("wrote").apply { isAccessible = true }
         assertEquals(null, kept.get(writer))
     }

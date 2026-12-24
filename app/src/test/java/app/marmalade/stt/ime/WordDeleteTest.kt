@@ -20,6 +20,21 @@ class WordDeleteTest {
     }
 
     @Test
+    fun `with keepSpace one space stays before the cursor`() {
+        fun keep(before: String) = before.dropLast(WordDelete.length(before, keepSpace = true))
+        assertEquals("Hola ", keep("Hola mundo"))
+        assertEquals("Hola ", keep("Hola mundo "))
+        assertEquals("Hola ", keep("Hola   mundo"))
+        assertEquals("Hola ", keep("Hola mundo."))
+        // Nothing to keep: no space before the word, or it starts its line.
+        assertEquals("", keep("Hola"))
+        assertEquals("uno\n", keep("uno\ndos"))
+        assertEquals("uno\n", keep("uno\n  dos"))
+        // Only spaces before the cursor still go.
+        assertEquals("", keep("   "))
+    }
+
+    @Test
     fun `spaces after the word go too`() {
         assertEquals("Hello", press("Hello world "))
         assertEquals("Hello", press("Hello world  \t"))

@@ -410,7 +410,7 @@ class VoiceInputServiceConfigChangeTest {
         darkTheme()
         ReflectionHelpers.getField<ImeTextWriter>(service, "writer").deleteWord()
 
-        assertEquals("hello brave", field.text.toString())
+        assertEquals("hello brave ", field.text.toString())
     }
 
     // ---- Android 16 hides the panel itself while the app rebuilds its screen (#324) ------------
