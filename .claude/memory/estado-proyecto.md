@@ -8,6 +8,7 @@ Fork personal de [maxwhipw/marmalade-stt-android](https://github.com/maxwhipw/ma
 - **El botón de borrar deja un espacio** antes del cursor, salvo que lo que sigue ya traiga el suyo (`WordDelete.length(before, keepSpace)`).
 
 ## Pendiente
+0. **Tecla Enter en el panel de dictado** (pedido, siguiente a construir): el panel solo tiene cerrar, micrófono, borrar palabra y terminar; no hay forma de dar Enter (salto de línea, o la acción del campo: enviar, buscar, ir) sin salir del dictado. La 1.3.1 no la trae; el autor tiene abierto el issue #51, sin respuesta. El comando de voz "new line" existe, pero solo en inglés. Va como botón junto al de borrar, con su texto en los 21 idiomas.
 1. **Veto de alfabetos configurable** (decidido, sin construir): en vez de ir fijo, el motor recibe una opción "alfabetos permitidos" que la app llena desde su ajuste existente de idioma de reconocimiento (español + inglés → solo latino; ruso o griego → sin veto), sin perilla nueva. Cruza Kotlin → JNI → decodificador, con pruebas. Presentable al autor como respuesta al #37.
 2. **Alternativa a nivel modelo, por comparar con la anterior:** editar el `joiner.onnx` de Parakeet Ultra con un sesgo fijo muy negativo en los tokens griegos y cirílicos, y ofrecerlo como motor aparte del catálogo. Sin reentrenar. Falta abrir el joiner y confirmar dónde salen los logits de los tokens; pide hospedar el archivo (el catálogo verifica sha256).
 3. **Mayúscula tras una pausa:** al quitar los puntos suspensivos, si el modelo puso mayúscula después de la pausa queda a media frase ("No sé Tal vez").
