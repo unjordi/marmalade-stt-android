@@ -1,0 +1,176 @@
+From: Marmalade STT <noreply@localhost>
+Subject: [PATCH] NeMo greedy decoder never chooses Cyrillic or Greek tokens
+
+Not upstream; ours, on top of 0001-0006. The multilingual Parakeet
+(parakeet-tdt-0.6b-v3) picks its language per utterance and has no language
+input, so Spanish or English speech sometimes comes out in Cyrillic. The
+NeMo transducer recognizer now collects the ids of the tokens that contain
+a Greek or Cyrillic letter (U+0370..052F) when it loads tokens.txt and hands
+them to the greedy decoder, which sets their logits to -1e30 before every
+argmax: the best Latin-script token wins instead. A vocabulary without such
+tokens (the English-only models) gives an empty list and decodes as before.
+Modified beam search is unchanged (the app only uses greedy_search).
+---
+--- a/sherpa-onnx/csrc/offline-recognizer-transducer-nemo-impl.h
++++ b/sherpa-onnx/csrc/offline-recognizer-transducer-nemo-impl.h
+@@ -5,6 +5,7 @@
+ #ifndef SHERPA_ONNX_CSRC_OFFLINE_RECOGNIZER_TRANSDUCER_NEMO_IMPL_H_
+ #define SHERPA_ONNX_CSRC_OFFLINE_RECOGNIZER_TRANSDUCER_NEMO_IMPL_H_
+ 
++#include <cstdint>
+ #include <fstream>
+ #include <ios>
+ #include <memory>
+@@ -34,6 +35,31 @@
+                                  int32_t frame_shift_ms,
+                                  int32_t subsampling_factor);
+ 
++// Marmalade: ids of the tokens that contain a Cyrillic or Greek letter. The
++// multilingual Parakeet picks its language per utterance and sometimes writes
++// a Latin-script language in another alphabet; the greedy decoder never
++// chooses these ids, so it falls back to its best Latin-script token.
++inline std::vector<int32_t> NonLatinScriptTokens(const SymbolTable &sym) {
++  std::vector<int32_t> ans;
++  int32_t n = sym.NumSymbols();
++  for (int32_t i = 0; i != n; ++i) {
++    if (!sym.Contains(i)) continue;
++    const std::string s = sym[i];
++    for (size_t k = 0; k + 1 < s.size(); ++k) {
++      auto b0 = static_cast<uint8_t>(s[k]);
++      auto b1 = static_cast<uint8_t>(s[k + 1]);
++      if ((b0 & 0xE0) != 0xC0 || (b1 & 0xC0) != 0x80) continue;
++      uint32_t cp = ((b0 & 0x1F) << 6) | (b1 & 0x3F);
++      // Greek and Coptic U+0370..03FF, Cyrillic U+0400..052F
++      if (cp >= 0x0370 && cp <= 0x052F) {
++        ans.push_back(i);
++        break;
++      }
++    }
++  }
++  return ans;
++}
++
+ class OfflineRecognizerTransducerNeMoImpl : public OfflineRecognizerImpl {
+  public:
+   explicit OfflineRecognizerTransducerNeMoImpl(
+@@ -49,7 +75,8 @@
+ 
+     if (config_.decoding_method == "greedy_search") {
+       decoder_ = std::make_unique<OfflineTransducerGreedySearchNeMoDecoder>(
+-          model_.get(), config_.blank_penalty, model_->IsTDT());
++          model_.get(), config_.blank_penalty, model_->IsTDT(),
++          NonLatinScriptTokens(symbol_table_));
+     } else if (config_.decoding_method == "modified_beam_search") {
+       // Initialize BPE encoder if provided
+       if (!config_.model_config.bpe_vocab.empty()) {
+@@ -88,7 +115,8 @@
+ 
+     if (config_.decoding_method == "greedy_search") {
+       decoder_ = std::make_unique<OfflineTransducerGreedySearchNeMoDecoder>(
+-          model_.get(), config_.blank_penalty, model_->IsTDT());
++          model_.get(), config_.blank_penalty, model_->IsTDT(),
++          NonLatinScriptTokens(symbol_table_));
+     } else if (config_.decoding_method == "modified_beam_search") {
+       // Initialize BPE encoder if provided
+       if (!config_.model_config.bpe_vocab.empty()) {
+--- a/sherpa-onnx/csrc/offline-transducer-greedy-search-nemo-decoder.cc
++++ b/sherpa-onnx/csrc/offline-transducer-greedy-search-nemo-decoder.cc
+@@ -15,6 +15,9 @@
+ 
+ namespace sherpa_onnx {
+ 
++// Low enough to lose every argmax, finite so LogSoftmax stays finite.
++static constexpr float kBannedLogit = -1e30f;
++
+ static std::pair<Ort::Value, Ort::Value> BuildDecoderInput(
+     int32_t token, OrtAllocator *allocator) {
+   std::array<int64_t, 2> shape{1, 1};
+@@ -39,7 +42,8 @@
+ 
+ static OfflineTransducerDecoderResult DecodeOne(
+     const float *p, int32_t num_rows, int32_t num_cols,
+-    OfflineTransducerNeMoModel *model, float blank_penalty) {
++    OfflineTransducerNeMoModel *model, float blank_penalty,
++    const std::vector<int32_t> &banned_tokens) {
+   auto memory_info =
+       Ort::MemoryInfo::CreateCpu(OrtDeviceAllocator, OrtMemTypeDefault);
+ 
+@@ -71,6 +75,9 @@
+       if (blank_penalty > 0) {
+         p_logit[blank_id] -= blank_penalty;
+       }
++      for (int32_t id : banned_tokens) {
++        p_logit[id] = kBannedLogit;
++      }
+ 
+       auto y = static_cast<int32_t>(std::distance(
+           static_cast<const float *>(p_logit),
+@@ -103,7 +110,8 @@
+ 
+ static OfflineTransducerDecoderResult DecodeOneTDT(
+     const float *p, int32_t num_rows, int32_t num_cols,
+-    OfflineTransducerNeMoModel *model, float blank_penalty) {
++    OfflineTransducerNeMoModel *model, float blank_penalty,
++    const std::vector<int32_t> &banned_tokens) {
+   auto memory_info =
+       Ort::MemoryInfo::CreateCpu(OrtDeviceAllocator, OrtMemTypeDefault);
+ 
+@@ -141,6 +149,9 @@
+     if (blank_penalty > 0) {
+       p_logit[blank_id] -= blank_penalty;
+     }
++    for (int32_t id : banned_tokens) {
++      p_logit[id] = kBannedLogit;
++    }
+ 
+     int32_t output_size = shape.back();
+     int32_t num_durations = output_size - vocab_size;
+@@ -228,9 +239,11 @@
+                            : encoder_out_length.GetTensorData<int64_t>()[i];
+ 
+     if (is_tdt_) {
+-      ans[i] = DecodeOneTDT(this_p, this_len, dim2, model_, blank_penalty_);
++      ans[i] = DecodeOneTDT(this_p, this_len, dim2, model_, blank_penalty_,
++                            banned_tokens_);
+     } else {
+-      ans[i] = DecodeOne(this_p, this_len, dim2, model_, blank_penalty_);
++      ans[i] = DecodeOne(this_p, this_len, dim2, model_, blank_penalty_,
++                         banned_tokens_);
+     }
+   }
+ 
+--- a/sherpa-onnx/csrc/offline-transducer-greedy-search-nemo-decoder.h
++++ b/sherpa-onnx/csrc/offline-transducer-greedy-search-nemo-decoder.h
+@@ -5,6 +5,7 @@
+ #ifndef SHERPA_ONNX_CSRC_OFFLINE_TRANSDUCER_GREEDY_SEARCH_NEMO_DECODER_H_
+ #define SHERPA_ONNX_CSRC_OFFLINE_TRANSDUCER_GREEDY_SEARCH_NEMO_DECODER_H_
+ 
++#include <utility>
+ #include <vector>
+ 
+ #include "sherpa-onnx/csrc/offline-transducer-decoder.h"
+@@ -16,8 +17,12 @@
+     : public OfflineTransducerDecoder {
+  public:
+   OfflineTransducerGreedySearchNeMoDecoder(OfflineTransducerNeMoModel *model,
+-                                           float blank_penalty, bool is_tdt)
+-      : model_(model), blank_penalty_(blank_penalty), is_tdt_(is_tdt) {}
++                                           float blank_penalty, bool is_tdt,
++                                           std::vector<int32_t> banned_tokens = {})
++      : model_(model),
++        blank_penalty_(blank_penalty),
++        is_tdt_(is_tdt),
++        banned_tokens_(std::move(banned_tokens)) {}
+ 
+   std::vector<OfflineTransducerDecoderResult> Decode(
+       Ort::Value encoder_out, Ort::Value encoder_out_length,
+@@ -27,6 +32,9 @@
+   OfflineTransducerNeMoModel *model_;  // Not owned
+   float blank_penalty_;
+   bool is_tdt_;
++  // Token ids that are never chosen (Marmalade: tokens written in a script
++  // other than Latin).
++  std::vector<int32_t> banned_tokens_;
+ };
+ 
+ }  // namespace sherpa_onnx
