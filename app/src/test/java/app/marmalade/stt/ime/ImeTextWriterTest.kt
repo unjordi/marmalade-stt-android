@@ -1549,7 +1549,7 @@ class ImeTextWriterTest {
         val editor = FakeEditor("Typed text")
         val writer = writerFor(editor).says("and dictated words")
         writer.deleteWord()
-        assertEquals("Typed text and dictated", editor.text)
+        assertEquals("Typed text and dictated ", editor.text)
         writer.scratch()
         assertEquals("Typed text", editor.text)
     }
@@ -1613,7 +1613,7 @@ class ImeTextWriterTest {
         val editor = FakeEditor(typed)
         val writer = writerFor(editor).says("and some dictated words")
         writer.deleteWord()
-        assertEquals("$typed And some dictated", editor.text)
+        assertEquals("$typed And some dictated ", editor.text)
         writer.scratch()
         assertEquals(typed, editor.text)
     }

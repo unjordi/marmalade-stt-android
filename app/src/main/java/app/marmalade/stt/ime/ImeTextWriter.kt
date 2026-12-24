@@ -648,7 +648,8 @@ class ImeTextWriter(
 
     /**
      * The panel's delete key (#168, #228): delete the selection, or else the
-     * word before the cursor and the spaces before it ([WordDelete]), in one
+     * word before the cursor and the spaces before it ([WordDelete]; one space
+     * stays unless the text after the cursor starts with one), in one
      * batch edit after finishing any composing region left by another
      * keyboard (deleteSurroundingText skips a live one).
      *
@@ -703,7 +704,9 @@ class ImeTextWriter(
             before == null -> if (!answered) sendDeleteKey(ed)
             before.isEmpty() -> sendDeleteKey(ed)
             else -> {
-                val length = WordDelete.length(before)
+                // A space stays before the cursor unless the text after it brings its own.
+                val spaceFollows = ed.getTextAfterCursor(1, 0)?.firstOrNull()?.isWhitespace() == true
+                val length = WordDelete.length(before, keepSpace = !spaceFollows)
                 if (length == 0) return
                 forgetSelection()
                 if (before.takeLast(length).all(WordDelete::isLineBreak)) return sendDeleteKey(ed)

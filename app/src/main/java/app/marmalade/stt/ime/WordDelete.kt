@@ -5,7 +5,10 @@ import android.icu.text.BreakIterator
 /**
  * What the voice keyboard's delete key removes (#168): one word before the
  * cursor and the spaces before it, so "Hello world" becomes "Hello" and the
- * next utterance adds its own space.
+ * next utterance adds its own space. With `keepSpace` one of those spaces stays
+ * ("Hello "), for when the text after the cursor doesn't start with one:
+ * "one two |three" becomes "one |three", not "onethree", and a word typed next
+ * on another keyboard doesn't join the one before.
  *
  * - A word runs back to the previous space, so punctuation stays with its
  *   word ("world." goes in one press) and an emoji goes whole.
@@ -19,8 +22,11 @@ import android.icu.text.BreakIterator
  */
 internal object WordDelete {
 
-    /** How many UTF-16 chars at the end of [before] (the text before the cursor) one press deletes. */
-    fun length(before: CharSequence): Int {
+    /**
+     * How many UTF-16 chars at the end of [before] (the text before the cursor) one press deletes.
+     * With [keepSpace], one space before the deleted word stays, if there was any.
+     */
+    fun length(before: CharSequence, keepSpace: Boolean = false): Int {
         val s = before.toString()
         val end = s.length
         if (end == 0) return 0
@@ -45,7 +51,9 @@ internal object WordDelete {
         }
         // A voicing mark never stays behind without its kana, wherever the dictionary broke.
         while (start in 1 until end && isVoicingMark(s.codePointAt(start))) start = charStart(s, start)
+        val word = start
         while (start > 0 && isSpace(s[start - 1])) start--
+        if (keepSpace && start < word && start > 0 && !isLineBreak(s[start - 1])) start++
         return end - start
     }
 
