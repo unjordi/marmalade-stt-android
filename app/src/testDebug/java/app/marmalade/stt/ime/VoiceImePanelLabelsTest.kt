@@ -251,6 +251,24 @@ class VoiceImePanelLabelsTest {
         enterKey().assertDoesNotExist()
     }
 
+    @Test
+    @Config(qualifiers = "w554dp-h876dp-port-xxhdpi")
+    fun `on a wide screen enter ends the row after done, with room between them and from the held mic`() {
+        state = VoiceIme.holding(VoiceIme.configured(VoiceIme.started(VoiceImeState(), modelLoaded = true), EndOfDictation.TAP_STOP))
+        setPanel()
+        val done = rule.onNodeWithContentDescription(string(R.string.ime_done)).getUnclippedBoundsInRoot()
+        val enter = enterKey().getUnclippedBoundsInRoot()
+        assertTrue("gap ${enter.left - done.right}", enter.left - done.right >= 23.5.dp)
+        val mic = rule.onNodeWithContentDescription(string(R.string.ime_pause)).getUnclippedBoundsInRoot()
+        val heldEdge = (mic.left + mic.right) / 2 + mic.width / 2 * 1.12f
+        val gap = (deleteKey().getUnclippedBoundsInRoot().left - 4.dp) - heldEdge
+        assertTrue("gap $gap", gap >= 7.5.dp)
+        state = VoiceImeState()
+        rule.waitForIdle()
+        enterKey().performClick()
+        assertEquals(listOf("enter"), calls)
+    }
+
     private val deletes get() = calls.count { it == "delete" }
 
     @Test

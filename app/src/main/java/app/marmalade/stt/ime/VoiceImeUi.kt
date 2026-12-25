@@ -114,6 +114,13 @@ private val DONE_GAP_FROM = 324.dp
 private val ENTER_FROM = 300.dp
 private val ENTER_WITH_HEADSET_FROM = 396.dp
 
+/**
+ * The row width from which Enter sits after Done, at the end of the row, instead of beside Back to
+ * keyboard: Delete, Done and Enter (48 dp each, [DONE_GAP] between them) must start ~8 dp after the
+ * held mic (×1.12). A wide phone or an unfolded one has it; a 411 dp screen (a 379 dp row) doesn't.
+ */
+private val ENTER_AFTER_DONE_FROM = 452.dp
+
 /** How long a new panel takes the navigation bar's height from the screen: Compose hears of it within 0.1 s. */
 private const val FIRST_LAYOUT_MS = 1_000L
 
@@ -194,7 +201,9 @@ fun VoiceImePanel(
                 BoxWithConstraints(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     // Room between Delete and Done where the row has it, so a missed Delete isn't Done.
                     val doneGap = if (maxWidth >= DONE_GAP_FROM) DONE_GAP else 0.dp
-                    val showEnter = maxWidth >= if (state.headset != HeadsetKey.HIDDEN) ENTER_WITH_HEADSET_FROM else ENTER_FROM
+                    val enterAfterDone = maxWidth >= ENTER_AFTER_DONE_FROM
+                    val showEnter = !enterAfterDone &&
+                        maxWidth >= if (state.headset != HeadsetKey.HIDDEN) ENTER_WITH_HEADSET_FROM else ENTER_FROM
                     // The headset mic key (#246, Max's placement A) beside Back to keyboard: two
                     // keys each side, and nothing moves when it comes or goes.
                     Row(
@@ -202,7 +211,8 @@ fun VoiceImePanel(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         SideKey(MarmaladeIcons.Keyboard, stringResource(R.string.ime_cancel), onClick = onCancel)
-                        // On this side, away from Delete and Done: in a messenger it sends.
+                        // On this side, away from Delete and Done, where the row has no room after Done
+                        // ([ENTER_AFTER_DONE_FROM]): in a messenger it sends.
                         // Disabled while a partial shows, as Delete: that utterance isn't in the text yet.
                         // Not on a row too narrow to keep it and the headset key clear of the mic.
                         if (showEnter) {
@@ -240,6 +250,16 @@ fun VoiceImePanel(
                         DeleteKey(enabled = state.partial.isEmpty(), onDelete = onDelete)
                         Spacer(Modifier.width(doneGap))
                         SideKey(Icons.Filled.Check, stringResource(R.string.ime_done), onClick = onDone)
+                        // On a wide row Enter ends it, [doneGap] after Done: the thumb that finishes sends.
+                        if (enterAfterDone) {
+                            Spacer(Modifier.width(doneGap))
+                            SideKey(
+                                MarmaladeIcons.Return,
+                                stringResource(R.string.ime_enter),
+                                onClick = onEnter,
+                                enabled = state.partial.isEmpty(),
+                            )
+                        }
                     }
                 }
                 // The headset went mid-session (#246): TalkBack hears it once (it reads only the talk
