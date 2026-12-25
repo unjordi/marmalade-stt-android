@@ -78,8 +78,12 @@ internal object OwnVocabulary {
     /** Most lines a hotwords file gets; entries past it are left out. */
     const val MAX_LINES = 5_000
 
-    /** How much the beam search favours a hotword (sherpa's `hotwords_score`). */
-    const val HOTWORDS_SCORE = 1.5f
+    /**
+     * How much the beam search favours a hotword (sherpa's `hotwords_score`). At sherpa's default of 1.5 Parakeet
+     * Ultra still wrote three of five listed names its own way in a spoken test sentence; at 3 it wrote those
+     * three as listed, with the same decode time.
+     */
+    const val HOTWORDS_SCORE = 3f
 
     /** The entries of an imported list: one word or phrase per line; blank lines and lines starting with `#` are skipped. */
     fun parseList(text: String): List<String> =

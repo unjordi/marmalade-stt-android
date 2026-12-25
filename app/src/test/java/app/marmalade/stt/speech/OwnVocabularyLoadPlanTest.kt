@@ -48,7 +48,7 @@ class OwnVocabularyLoadPlanTest {
         assertEquals("modified_beam_search", c.decodingMethod)
         assertEquals("pieces", c.modelConfig.modelingUnit)
         assertEquals(file.absolutePath, c.hotwordsFile)
-        assertEquals(1.5f, c.hotwordsScore, 0f)
+        assertEquals(3f, c.hotwordsScore, 0f)
     }
 
     @Test
